@@ -1,0 +1,96 @@
+/*
+VOICE: warm, confident, hospitable — a young professional's portfolio, colourful but tidy.
+IDEA: a two-city guide (New York ↔ Montréal), each page a coloured band like a menu section.
+PICTURE: illustrated skyline scene — NYC towers, Montréal low-rise and Mount Royal under a setting sun.
+COLOUR and TYPE: plum #3D2C8D dominant, coral #FF6F59 accent, pastel blush/sun/mint/lavender cards; Outfit headings, Manrope body.
+LAYOUT: full-width colour bands, content to 1120px, card grids that stack on phones.
+*/
+:root{
+  color-scheme:light dark;
+  --plum:#3D2C8D;--coral:#FF6F59;--ink:light-dark(#1E1B2E,#F3F0FF);--muted:light-dark(#5B5670,#B9B3D6);
+  --bg:light-dark(#ffffff,#15121F);--cream:light-dark(#FFF8EC,#1D1928);--lav:light-dark(#ECE7FF,#2A2345);
+  --blush:light-dark(#FCE4EC,#3A2330);--sun:light-dark(#FFF1C9,#3A3220);--mint:light-dark(#D9F2E6,#1F3A31);
+  --card-white:light-dark(#ffffff,#221D33);--line:light-dark(#C9C2E6,#4B4370);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Manrope,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:600}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 1em}ul{margin:0 0 1em;padding-left:1.2em}li{margin:.3em 0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);max-width:none}
+.brand{font:700 21px Outfit,sans-serif;text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:flex-end}
+.nav a{text-decoration:none;padding:8px 0;font-size:16px;color:var(--muted)}
+.nav a:hover,.nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--coral)}
+
+/* bands */
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.plum{background:var(--plum);color:#fff}
+.coral{background:var(--coral);color:#fff}
+.mint{background:var(--mint)}.lav{background:var(--lav)}.cream{background:var(--cream)}
+.sun{background:var(--sun)}.blush{background:var(--blush)}.white{background:var(--bg)}
+.eyebrow{font-size:14px;font-weight:700;color:var(--coral);margin-bottom:.6em}
+.plum .eyebrow,.coral .eyebrow{color:#FFD6CC}
+.mint .eyebrow,.lav .eyebrow{color:var(--plum)}
+:root[data-theme=dark] .mint .eyebrow,:root[data-theme=dark] .lav .eyebrow{color:#C9BEFF}
+.lead{font-size:clamp(19px,2vw,22px);max-width:36em}
+.big{font-size:20px}
+.sub{color:var(--muted);margin-bottom:1.6em}
+
+/* hero */
+.hero .wrap{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+.hero.has-art .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.scene{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}
+@media (prefers-reduced-motion:no-preference){.scene circle{animation:rise 1.4s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent}
+.btn.coral{background:var(--coral);color:#fff}
+.btn.plum{background:var(--plum);color:#fff}
+.btn.light{background:#fff;color:var(--plum)}
+.btn.ghost{border-color:#fff;color:#fff}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+
+/* cards */
+.grid{display:grid;gap:20px;margin-bottom:20px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stack{display:grid;gap:20px;margin-bottom:40px}
+.card{border-radius:20px;padding:26px 28px;color:var(--ink)}
+.card.white{background:var(--card-white)}
+.card ul{margin-bottom:.4em}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.meta{font-size:14px;color:var(--muted);margin-bottom:.8em}
+.visit{font-size:15px;font-weight:700;margin-top:.8em}
+.soon{border:2px dashed var(--line);background:transparent}
+.soon h3{color:var(--muted)}
+.cert .btn{margin-top:4px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);align-items:start}
+.sun .split{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+
+/* footer */
+.foot{background:var(--plum);color:#fff;padding:28px max(5vw,16px)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:15px}
+.foot p{margin:0}
+
+@media (max-width:860px){
+  .g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero.has-art .wrap,.split,.sun .split{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .g3,.g2{grid-template-columns:minmax(0,1fr)}
+  .top .wrap{flex-direction:column;align-items:flex-start;gap:4px}
+  .nav{justify-content:flex-start;gap:0 14px}
+  .card{padding:22px}
+}
