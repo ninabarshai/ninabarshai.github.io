@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds Nina Barshai's portfolio site into ./site (static HTML for GitHub Pages)."""
-import os, html
+import os, html, time
+VER = time.strftime("%Y%m%d%H%M")  # cache-buster so visitors always get the latest CSS/JS
 
 # Pages are written straight to the repo root, which is what GitHub Pages serves.
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -122,9 +123,9 @@ def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_
 <meta name="description" content="Nina Barshai — McGill University student in Montréal and New York. Hospitality, events and business.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={VER}">
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
-<script src="script.js" defer></script>
+<script src="script.js?v={VER}" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
