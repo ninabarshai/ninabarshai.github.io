@@ -33,3 +33,5 @@ Tips: iPhone photos are often `.HEIC`. Export or share them as JPG first. Keep e
 
 To change captions, add more spots, or rename the gallery categories, edit `_source/build.py`
 (look for `photo(`) and run `python3 _source/build.py`.
+
+More spots on the Education page: `kewforest-1.jpg`, `yearbook-2.jpg`, `kent-2.jpg`, `kent-3.jpg`, `volleyball-1.jpg`, `deca-2.jpg`.

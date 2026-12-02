@@ -21,6 +21,32 @@ L = {
 }
 EMAIL = "nina@barshai.com"
 
+CAT = "https://coursecatalogue.mcgill.ca/search/?P="
+# (code, full title, term, what I did / connection)
+COURSES = [
+    ("BUSA 303", "The Entrepreneurial Mindset", "Fall 2026",
+     "Building <strong>Mccup</strong>, our class venture. I’m on the marketing team, running campus postering and outreach in first-year residences. Guest speakers included founders like Jake Karls of Midday Squares."),
+    ("BUSA 356", "Management in Global Context", "Fall 2026",
+     "International business. I wrote a PESTEL analysis and a business-climate report on <strong>Cyprus</strong>, and the product and service section of a team market-entry analysis of the <strong>Oura Ring in India</strong>."),
+    ("ANTH 202", "Socio-Cultural Anthropology", "Fall 2026", "How cultures, communities and everyday social life shape the way people live."),
+    ("RELG 203", "Bible and Western Culture", "Fall 2026", "The Bible’s influence on Western literature, art and ideas."),
+    ("ENGL 202", "Departmental Survey of English Literature 1", "Fall 2026", "A survey of English literature and close reading."),
+    ("PSYC 215", "Social Psychology", "Winter 2027", "Attitudes, relationships, communication and social influence, part of my intended Psychology major."),
+    ("SOCI 245", "The Sociology of Emotions", "Winter 2027", "How emotions are shaped by society and culture."),
+    ("PPOL 198", "Introduction to Canadian Public Policy", "Winter 2027", "How public policy is made in Canada."),
+    ("INDR 294", "Introduction to Labour-Management Relations", "Winter 2027", "Unions, labour law, collective bargaining and the workplace, useful context for leading teams in hospitality."),
+]
+
+
+def course_link(code, text=None):
+    return ext(CAT + code.replace(" ", "%20"), text or code)
+
+
+def course_card(code, title, term, what, tone):
+    return (f'<article class="card {tone} course" data-tag="{term.split()[0].lower()}">'
+            f'<p class="code">{course_link(code, code + " <span aria-hidden=true>↗</span>")}</p>'
+            f'<h3>{title}</h3><p class="meta">{term} · McGill University</p><p>{what}</p></article>')
+
 NAV = [("work-experience.html", "Work Experience"), ("leadership.html", "Leadership"),
        ("volunteering.html", "Volunteering"), ("education.html", "Education &amp; Skills"),
        ("contact.html", "Contact")]
@@ -189,8 +215,11 @@ home = (
       <h2>{ext(L['mcgill'], 'McGill University')}, Faculty of Arts</h2>
       <p class="sub">B.A., first year (U0) · Intended major in Psychology, intended minor in Management · 2026–2030</p>
       {grid(
-        '<article class="card white"><h3>Coursework</h3><ul><li><strong>Fall 2026:</strong> entrepreneurship (BUSA 303, The Entrepreneurial Mindset), international business, anthropology, religious studies and English literature</li><li><strong>Winter 2027:</strong> psychology, sociology, public policy and industrial relations</li></ul></article>',
-        '<article class="card white"><h3>Course projects</h3><ul><li><strong>Mccup:</strong> marketing team for our BUSA 303 class venture</li><li><strong>Oura Ring in India:</strong> market-entry analysis; I wrote the product and service section</li><li><strong>Cyprus:</strong> PESTEL and business-climate analysis</li></ul></article>',
+        '<article class="card white"><h3>Coursework</h3>' + "".join(
+            f'<p class="term">{t}</p><ul class="courses">' + "".join(
+                f"<li>{course_link(c)} {n}</li>" for c, n, tt, _ in COURSES if tt == t) + "</ul>"
+            for t in ("Fall 2026", "Winter 2027")) + '<p class="visit"><a href="education.html#coursework">What I’m doing in each course →</a></p></article>',
+        f'<article class="card white"><h3>Course projects</h3><ul><li><strong>Mccup</strong> ({course_link("BUSA 303")}): marketing team for our class venture</li><li><strong>Oura Ring in India</strong> ({course_link("BUSA 356")}): market-entry analysis; I wrote the product and service section</li><li><strong>Cyprus</strong> ({course_link("BUSA 356")}): PESTEL and business-climate analysis</li></ul></article>',
         f'<article class="card white"><h3>On campus</h3><ul><li>{ext(L["enactus"], "Enactus McGill")}, Director of the Marketing Team</li><li>{ext(L["mwil"], "McGill Women in Leadership")}</li><li>International Business Club</li><li>Girls Who Code McGill</li><li>Claude Builder Club</li></ul></article>')}""")
     + band("cream", f"""
       <p class="eyebrow">Snapshots</p><h2>Moments along the way</h2>
@@ -308,14 +337,37 @@ page("volunteering.html", "Volunteering · Nina Barshai", vol, "mint", "Voluntee
      "I do a lot of work with nonprofits and volunteering, and I’m always looking for new ways to give back in Montréal and New York.")
 
 # ---------- Education ----------
+tones = ["lav", "blush", "sun", "mint"]
+coursework = band("cream", '<div id="coursework"></div><p class="eyebrow">McGill coursework</p><h2>My courses</h2>'
+    '<p class="sub">Click a course code to see its official description in the McGill Course Catalogue.</p>'
+    + chips(("all", "All courses"), ("fall", "Fall 2026"), ("winter", "Winter 2027"))
+    + '<div class="grid g3" data-filterable>' + "".join(
+        course_card(c, n, t, w, tones[i % 4]) for i, (c, n, t, w) in enumerate(COURSES)) + "</div>")
+
+highschool = band("white", "<h2>High school</h2>" + '<div class="stack">'
+    + role(ext(L["kew"], "The Kew-Forest School"), "Forest Hills, NY · 2025–2026 · Graduated 2026", [
+        "Ran the yearbook team senior year, from planning the book to coordinating photos and content"], tone="sun",
+        photos=(photo("kewforest-1.jpg", "The Kew-Forest School"), photo("yearbook-2.jpg", "Yearbook")))
+    + role(ext(L["kent"], "Kent School"), "Kent, CT · Boarding school · 2022–2025 · High Honor Roll", [
+        "<strong>Student government:</strong> twice-elected Form Representative",
+        "<strong>Social media marketing team lead:</strong> ran the school’s Instagram and TikTok (interviews, day-in-the-life videos, room tours, event and sports coverage) and tied fundraising to social media",
+        "<strong><em>Kent News</em>:</strong> writer and editor for the school newspaper",
+        "<strong>Community service:</strong> led the REACH Community Service Club",
+        "<strong>Student ambassador:</strong> orientation leader and campus tour guide (grades 9–11)",
+        "<strong>Peer tutor:</strong> writing and research",
+        "<strong>Athletics:</strong> varsity volleyball libero (grades 9–11)",
+        "<strong>STEM and arts:</strong> NASA rover and Solar Car challenges, and theater"], tone="blush",
+        photos=(photo("kent-2.jpg", "Kent School"), photo("kent-3.jpg", "Kent School"), photo("volleyball-1.jpg", "Volleyball")))
+    + role("High school highlights", "DECA and athletics", [
+        "<strong>DECA co-founder:</strong> started my high school’s first DECA chapter sophomore year in a school of about 520 students and grew it to about 80 active members by senior year; it is still running",
+        "<strong>Volleyball captain:</strong> captain of the girls’ volleyball team"], tone="mint",
+        photos=(photo("deca-2.jpg", "DECA"),))
+    + "</div>")
+
 edu = band("white", "<h2>Education</h2>" + '<div class="stack">'
            + role(ext(L["mcgill"], "McGill University") + ", Faculty of Arts", "Montréal, QC · 2026–2030",
-                  ["B.A., first year (U0). Intended major in Psychology, intended minor in Management."], tone="lav")
-           + role(ext(L["kew"], "The Kew-Forest School"), "Forest Hills, NY · Graduated 2026", ["Led the yearbook team senior year"], tone="sun")
-           + role(ext(L["kent"], "Kent School"), "Kent, CT · 2022–2025 · High Honor Roll", [
-               "Form Representative (twice elected), orientation leader, campus tour guide and peer tutor",
-               "Social media marketing team lead and <em>Kent News</em> writer and editor",
-               "Varsity volleyball, theater, and the NASA rover and Solar Car challenges"], tone="blush") + "</div>") + band(
+                  ["B.A., first year (U0). Intended major in Psychology, intended minor in Management.",
+                   'See <a href="#coursework">my courses</a> below.'], tone="lav") + "</div>") + coursework + highschool + band(
     "sun", """<div class="split"><div><h2>Skills</h2><ul>
       <li><strong>Hospitality:</strong> guest relations, front-of-house leadership, reservations, event coordination, private dining, nightlife operations</li>
       <li><strong>Systems:</strong> Resy, SevenRooms, Microsoft Office, QuickBooks, Canva</li>

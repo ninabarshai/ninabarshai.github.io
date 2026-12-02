@@ -161,3 +161,13 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset
   .lightbox figure{padding:60px 12px}
   .lb-prev,.lb-next{top:auto;bottom:16px;translate:none}
 }
+
+/* coursework */
+.course .code{font:700 14px Manrope,sans-serif;letter-spacing:.04em;margin-bottom:.4em}
+.course .code a{color:var(--plum);text-decoration:none;background:color-mix(in srgb,var(--card-white) 70%,transparent);padding:4px 10px;border-radius:999px}
+:root[data-theme=dark] .course .code a{color:#C9BEFF}
+.course .code a:hover{text-decoration:underline}
+.term{font-weight:700;margin:.6em 0 .2em}
+.courses{list-style:none;padding:0}
+.courses a{font-weight:700}
+#coursework{scroll-margin-top:90px}
