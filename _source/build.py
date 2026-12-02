@@ -2,8 +2,8 @@
 """Builds Nina Barshai's portfolio site into ./site (static HTML for GitHub Pages)."""
 import os, html
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-os.makedirs(OUT, exist_ok=True)
+# Pages are written straight to the repo root, which is what GitHub Pages serves.
+OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 L = {
     "kyma": "https://www.kymarestaurants.com/",
@@ -34,10 +34,38 @@ def visit(url, label):
     return f'<p class="visit">{ext(url, label + " <span aria-hidden=true>↗</span>")}</p>'
 
 
-def role(title, meta, bullets=(), url=None, label=None, tone="blush"):
+CAMERA = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" '
+          'stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" '
+          'fill="none" stroke="currentColor" stroke-width="1.6"/></svg>')
+
+
+def photo(name, caption, tag="", cls=""):
+    """A photo slot. Shows photos/<name> if it exists; otherwise a 'photo coming soon' frame.
+    To fill a slot, upload a file with exactly this name into the photos/ folder."""
+    t = f' data-tag="{tag}"' if tag else ""
+    return (f'<figure class="ph {cls}"{t}><button type="button" class="ph-open" aria-label="Open photo: {caption}">'
+            f'<img src="photos/{name}" alt="{caption}" loading="lazy" '
+            f'onerror="this.closest(\'.ph\').classList.add(\'empty\')">'
+            f'<span class="ph-empty">{CAMERA}<span>Photo coming soon</span></span></button>'
+            f'<figcaption>{caption}</figcaption></figure>')
+
+
+def strip(*photos):
+    return '<div class="ph-strip" data-gallery>' + "".join(photos) + "</div>"
+
+
+def role(title, meta, bullets=(), url=None, label=None, tone="blush", photos=(), tag=""):
     b = "".join(f"<li>{x}</li>" for x in bullets)
-    return (f'<article class="card {tone}"><h3>{title}</h3><p class="meta">{meta}</p>'
-            + (f"<ul>{b}</ul>" if b else "") + (visit(url, label) if url else "") + "</article>")
+    t = f' data-tag="{tag}"' if tag else ""
+    return (f'<article class="card {tone} reveal"{t}><h3>{title}</h3><p class="meta">{meta}</p>'
+            + (f"<ul>{b}</ul>" if b else "") + (visit(url, label) if url else "")
+            + (strip(*photos) if photos else "") + "</article>")
+
+
+def chips(*labels):
+    return ('<div class="chips" role="group" aria-label="Filter">' + "".join(
+        f'<button type="button" class="chip" data-filter="{v}" aria-pressed="{str(i == 0).lower()}">{t}</button>'
+        for i, (v, t) in enumerate(labels)) + "</div>")
 
 
 def soon(meta):
@@ -95,11 +123,16 @@ def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<script src="script.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html">Nina Barshai</a>
   <nav class="nav" aria-label="Main">{nav}</nav>
+  <button type="button" class="theme-toggle" aria-label="Switch between light and dark mode" title="Light / dark mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+  </button>
 </div></header>
 <main>
 <section class="band {hero_tone} {hero_cls}"><div class="wrap">
@@ -117,6 +150,12 @@ def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_
   <p>© 2026 Nina Barshai</p>
   <p><a href="mailto:{EMAIL}">{EMAIL}</a> · {ext(L['li'], 'LinkedIn')}</p>
 </div></footer>
+<dialog class="lightbox" aria-label="Photo viewer">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
+  <button type="button" class="lb-btn lb-next" aria-label="Next photo">›</button>
+  <button type="button" class="lb-btn lb-close" aria-label="Close">×</button>
+</dialog>
 </body>
 </html>
 """
@@ -136,10 +175,12 @@ def grid(*cards, cols=3):
 home = (
     band("cream", """
       <div class="split">
-        <div><p class="eyebrow">About me</p><h2>Hi, I’m Nina.</h2></div>
+        <div><p class="eyebrow">About me</p><h2>Hi, I’m Nina.</h2>
+          <div data-gallery>""" + photo("nina.jpg", "Nina Barshai", cls="portrait") + """</div></div>
         <div>
           <p class="big">I was born and raised in Queens, New York, and I’m now a first-year student at McGill University in Montréal. I’ve spent the last several years working in New York hospitality, and I’m drawn to anything that brings people together: restaurants, events, startups and community work.</p>
-          <p>Outside of class and work, I love to travel, and I do a lot of work with nonprofits and volunteering. Sustainability is an important part of my life, and I hope to start a business of my own one day.</p>
+          <p>Outside of class and work, I love to travel, and I do a lot of work with nonprofits and volunteering. Sustainability is an important part of my life.</p>
+          <p>Growing up, I built my own WordPress sites, including a toy vlog and an activist blog about local issues in Queens. That mix of storytelling and community work still shapes what I do, from running social media teams to leading guests through a busy Saturday night service. I’m especially excited about where hospitality meets technology and AI.</p>
         </div>
       </div>""")
     + band("lav", f"""
@@ -149,12 +190,26 @@ home = (
       {grid(
         '<article class="card white"><h3>Coursework</h3><ul><li><strong>Fall 2026:</strong> entrepreneurship (BUSA 303, The Entrepreneurial Mindset), international business, anthropology, religious studies and English literature</li><li><strong>Winter 2027:</strong> psychology, sociology, public policy and industrial relations</li></ul></article>',
         '<article class="card white"><h3>Course projects</h3><ul><li><strong>Mccup:</strong> marketing team for our BUSA 303 class venture</li><li><strong>Oura Ring in India:</strong> market-entry analysis; I wrote the product and service section</li><li><strong>Cyprus:</strong> PESTEL and business-climate analysis</li></ul></article>',
-        f'<article class="card white"><h3>On campus</h3><ul><li>{ext(L["enactus"], "Enactus McGill")}, Director of the Marketing Team</li><li>{ext(L["mwil"], "McGill Women in Leadership")}</li><li>International Business Club</li><li>Claude Builder Club</li></ul></article>')}""")
+        f'<article class="card white"><h3>On campus</h3><ul><li>{ext(L["enactus"], "Enactus McGill")}, Director of the Marketing Team</li><li>{ext(L["mwil"], "McGill Women in Leadership")}</li><li>International Business Club</li><li>Girls Who Code McGill</li><li>Claude Builder Club</li></ul></article>')}""")
+    + band("cream", f"""
+      <p class="eyebrow">Snapshots</p><h2>Moments along the way</h2>
+      <p class="sub">A few pictures from work, campus, travel and the causes I care about. Click any photo to see it bigger.</p>
+      {chips(("all", "All"), ("work", "Hospitality &amp; work"), ("campus", "McGill"), ("travel", "Travel"), ("give", "Volunteering"))}
+      <div class="gallery" data-gallery data-filterable>
+        {photo("gallery-1.jpg", "Hospitality in New York", "work")}
+        {photo("gallery-2.jpg", "Life at McGill", "campus")}
+        {photo("gallery-3.jpg", "On the road", "travel")}
+        {photo("gallery-4.jpg", "Giving back", "give")}
+        {photo("gallery-5.jpg", "Events and nights out", "work")}
+        {photo("gallery-6.jpg", "Montréal", "campus")}
+        {photo("gallery-7.jpg", "Somewhere new", "travel")}
+        {photo("gallery-8.jpg", "Community work", "give")}
+      </div>""")
     + band("white", f"""
       <p class="eyebrow">Interests</p><h2>What I care about</h2>
       {grid(
         '<article class="card blush"><h3>Hospitality &amp; events</h3><p>Creating great guest experiences, from busy dining rooms to private events and nightlife.</p></article>',
-        '<article class="card sun"><h3>Startups &amp; consulting</h3><p>Ventures, entrepreneurship and business strategy, and one day a business of my own.</p></article>',
+        '<article class="card sun"><h3>Startups &amp; consulting</h3><p>Ventures, entrepreneurship and business strategy. I’m part of Enactus and hope to get more involved with McGill’s startup community.</p></article>',
         '<article class="card mint"><h3>Travel</h3><p>Seeing new places, meeting new people and learning how other cultures live and host.</p></article>',
         '<article class="card lav"><h3>Nonprofits &amp; volunteering</h3><p>I do a lot of work with nonprofits and volunteering, in school and in my community.</p></article>',
         '<article class="card mint"><h3>Sustainability</h3><p>An important part of my life and of how I think about building things.</p></article>',
@@ -168,30 +223,38 @@ page("index.html", "Nina Barshai", home, "plum", "McGill University · Montréal
      SKYLINE)
 
 # ---------- Work experience ----------
-work = band("white", "<h2>Hospitality</h2>" + '<div class="stack">' + "".join([
+STATS = band("lav", '<div class="stats">' + "".join(
+    f'<div class="stat reveal"><span class="num" data-count="{n}">{n}</span><span class="lbl">{t}</span></div>' for n, t in [
+        ("2", "New York restaurants"), ("1", "summer to go from host to maître d’"),
+        ("3", "summers at the West Side Tennis Club"), ("4", "client projects managed at once")]) + "</div>")
+work = STATS + band("white", chips(("all", "All roles"), ("hosp", "Hospitality"), ("biz", "Business &amp; operations"))
+    + '<div class="stack" data-filterable>' + "".join([
     role("Kyma Restaurants — Maître d’ &amp; Hospitality Specialist", "New York, NY · June 2026 – August 2026", [
         "Promoted from host to maître d’ within one summer at an upscale Greek restaurant in Hudson Yards, leading a team of hosts during peak service",
         "Managed guest arrivals, reservations on SevenRooms and phone lines for a high-volume dining room",
         "Coordinated large corporate lunches and prix fixe dinners, working directly with clients to tailor each experience",
         "Supported nightlife operations after 10:30 pm, including DJ setup and lighting, and opened and closed the restaurant three times a week"],
-        L["kyma"], "kymarestaurants.com", "blush"),
+        L["kyma"], "kymarestaurants.com", "blush", tag="hosp",
+        photos=(photo("kyma-1.jpg", "Kyma"), photo("kyma-2.jpg", "Kyma"))),
     role("Au Za’atar — Hostess", "New York, NY · December 2025 – August 2026", [
         "Managed reservations and wait times on Resy across indoor and outdoor dining areas",
         "Helped host private parties and multi-room buyouts, and led event decorating and setup",
         "Monitored Yelp and Google reviews daily and shared guest feedback in post-shift debriefs with management",
         "Closed the restaurant independently once a week, and waited tables when the floor was understaffed"],
-        L["auz"], "auzaatar.com", "sun"),
+        L["auz"], "auzaatar.com", "sun", tag="hosp",
+        photos=(photo("auzaatar-1.jpg", "Au Za’atar"), photo("auzaatar-2.jpg", "Au Za’atar event setup"))),
     role("The West Side Tennis Club — Camp Counselor &amp; Pro Shop Associate", "Forest Hills, NY · Summers, June 2022 – August 2025", [
         "Led daily activities for children ages 4–14, five days a week",
         "Worked Friday pro shop shifts handling member retail sales, court bookings and court management"],
-        L["wstc"], "thewestsidetennisclub.com", "mint"),
-]) + "</div><h2>Business &amp; operations</h2>" + '<div class="stack">' + role(
-    "RQ Partners, Inc. — Office Support Assistant", "Forest Hills, NY · January 2022 – September 2024", [
+        L["wstc"], "thewestsidetennisclub.com", "mint", tag="hosp",
+        photos=(photo("wstc-1.jpg", "The West Side Tennis Club"),)),
+    role("RQ Partners, Inc. — Office Support Assistant", "Forest Hills, NY · January 2022 – September 2024", [
         "Managed four concurrent client projects, coordinating deliverables across internal teams and outside stakeholders to meet deadlines",
         "Led workspace transition logistics for a major financial services client, improving operational efficiency",
         "Tracked and resolved about 12 tickets per week on an internal software platform and helped shape its design",
         "Maintained financial records and budget documentation in QuickBooks across multiple active projects"],
-    L["rq"], "rqpartners.com", "lav") + soon("New role · Location · Dates") + "</div>")
+        L["rq"], "rqpartners.com", "lav", tag="biz"),
+]) + "</div>")
 page("work-experience.html", "Work Experience · Nina Barshai", work, "plum", "Work experience", "Work experience",
      "Hospitality and operations roles in New York City, most recently as a maître d’ in Hudson Yards.")
 
@@ -199,11 +262,30 @@ page("work-experience.html", "Work Experience · Nina Barshai", work, "plum", "W
 lead = band("white", "<h2>McGill University</h2>" + '<div class="stack">' + role(
     "Enactus McGill — Director, Marketing Team", "Montréal, QC · November 2026 – present",
     ["Lead social media, email campaigns and campus outreach for club events and recruitment"],
-    L["enactus"], "Enactus McGill", "lav") + "</div><h2>Campus involvement</h2>" + grid(
+    L["enactus"], "Enactus McGill", "lav", photos=(photo("enactus-1.jpg", "Enactus McGill"), photo("enactus-2.jpg", "Enactus McGill"))) + "</div><h2>Campus involvement</h2>" + grid(
     role("McGill Women in Leadership", "Member", (), L["mwil"], "MWIL on SSMU", "blush"),
     role("International Business Club", "Member", tone="sun"),
-    role("Claude Builder Club", "Member", tone="mint")) + grid(
-    soon("New leadership role · Organization · Dates"), soon("New leadership role · Organization · Dates"), cols=2))
+    role("Girls Who Code McGill", "Member", tone="lav"),
+    role("Claude Builder Club", "Member", tone="mint"), cols=2)
+    + "<h2>High school</h2>" + '<div class="stack">'
+    + role("DECA — Co-founder", "High school · Sophomore year – senior year", [
+        "Co-founded my high school’s first DECA chapter (business and marketing competitions) in a school of about 520 students",
+        "Grew the chapter to about 80 active members by senior year; it is still running today"], tone="sun",
+        photos=(photo("deca-1.jpg", "DECA"),))
+    + role(ext(L["kent"], "Kent School") + " — Social Media Marketing Team Lead", "Kent, CT · 2022–2025", [
+        "Ran the school’s Instagram and TikTok, producing interviews, day-in-the-life videos, room tours, and event and sports coverage",
+        "Tied fundraising to social media through donation links and event promotion"], tone="blush",
+        photos=(photo("kent-1.jpg", "Kent School"),))
+    + role(ext(L["kew"], "The Kew-Forest School") + " — Yearbook Team Lead", "Forest Hills, NY · Senior year, 2025–2026", [
+        "Ran the yearbook team, from planning the book to coordinating photos and content"], tone="mint",
+        photos=(photo("yearbook-1.jpg", "Yearbook"),))
+    + role("Kent School — Student Leadership", "Kent, CT · 2022–2025", [
+        "Twice-elected Form Representative",
+        "Orientation leader and campus tour guide (grades 9–11)",
+        "Writer and editor for <em>Kent News</em>, and writing and research peer tutor",
+        "Varsity volleyball libero (grades 9–11)",
+        "Captain of the girls’ volleyball team in high school"], tone="lav")
+    + "</div>")
 page("leadership.html", "Leadership · Nina Barshai", lead, "coral", "Leadership", "Leadership",
      "Leading teams, building communities and telling stories at McGill and beyond.")
 
@@ -211,8 +293,15 @@ page("leadership.html", "Leadership · Nina Barshai", lead, "coral", "Leadership
 vol = band("white", grid(
     role("Enactus McGill", "Montréal, QC · 2026 – present", [
         "Director of the Marketing Team at Enactus, a student organization that uses entrepreneurial action to create social impact in the Montréal community",
-        "Lead social media, email campaigns and campus outreach"], L["enactus"], "Enactus McGill", "lav"),
-    soon("Organization · Role · Dates"), soon("Organization · Role · Dates"), soon("Organization · Role · Dates"), cols=2)) + band(
+        "Lead social media, email campaigns and campus outreach"], L["enactus"], "Enactus McGill", "lav",
+        photos=(photo("volunteering-1.jpg", "Volunteering"),)),
+    role("REACH Community Service Club — Leader", "Kent School · Kent, CT", [
+        "Led the school’s community service club, organizing volunteer projects for students"], tone="mint",
+        photos=(photo("reach-1.jpg", "REACH community service"),)),
+    role("Flushing Meadows Corona Park advocacy", "Queens, NY · 2021", [
+        "Wrote an open letter to the Queens Borough President about chronic flooding and litter in the park",
+        "Shared a petition and encouraged neighbors to get involved in local government"], tone="sun"),
+    cols=2)) + band(
     "coral", '<h2>Let’s work together</h2><p class="big">Reach out if you’re working on a nonprofit or community project in Montréal or New York.</p><div class="btns"><a class="btn light" href="contact.html">Get in touch</a></div>')
 page("volunteering.html", "Volunteering · Nina Barshai", vol, "mint", "Volunteering &amp; nonprofits", "Volunteering",
      "I do a lot of work with nonprofits and volunteering, and I’m always looking for new ways to give back in Montréal and New York.")
@@ -221,19 +310,24 @@ page("volunteering.html", "Volunteering · Nina Barshai", vol, "mint", "Voluntee
 edu = band("white", "<h2>Education</h2>" + '<div class="stack">'
            + role(ext(L["mcgill"], "McGill University") + ", Faculty of Arts", "Montréal, QC · 2026–2030",
                   ["B.A., first year (U0). Intended major in Psychology, intended minor in Management."], tone="lav")
-           + role(ext(L["kew"], "The Kew-Forest School"), "Forest Hills, NY · Graduated 2026", tone="sun")
-           + role(ext(L["kent"], "Kent School"), "Kent, CT · 2022–2025 · High Honor Roll", tone="blush") + "</div>") + band(
+           + role(ext(L["kew"], "The Kew-Forest School"), "Forest Hills, NY · Graduated 2026", ["Led the yearbook team senior year"], tone="sun")
+           + role(ext(L["kent"], "Kent School"), "Kent, CT · 2022–2025 · High Honor Roll", [
+               "Form Representative (twice elected), orientation leader, campus tour guide and peer tutor",
+               "Social media marketing team lead and <em>Kent News</em> writer and editor",
+               "Varsity volleyball, theater, and the NASA rover and Solar Car challenges"], tone="blush") + "</div>") + band(
     "sun", """<div class="split"><div><h2>Skills</h2><ul>
       <li><strong>Hospitality:</strong> guest relations, front-of-house leadership, reservations, event coordination, private dining, nightlife operations</li>
       <li><strong>Systems:</strong> Resy, SevenRooms, Microsoft Office, QuickBooks, Canva</li>
-      <li><strong>Marketing:</strong> social media strategy and content (Instagram, TikTok), email campaigns, campus outreach</li></ul></div>
+      <li><strong>Marketing:</strong> social media strategy and content (Instagram, TikTok), email campaigns, campus outreach</li>
+      <li><strong>Web:</strong> WordPress, and this site, built on GitHub Pages</li></ul></div>
       <div><h2>Certifications</h2><article class="card white cert"><h3>Bloomberg Market Concepts</h3><p class="meta">Bloomberg for Education · 2025</p>"""
-    + f'<p><a class="btn plum" href="{L["bmc"]}" target="_blank" rel="noopener">View certificate</a></p></article></div></div>')
+    + f'<p><a class="btn plum" href="{L["bmc"]}" target="_blank" rel="noopener">View certificate</a></p></article>'
+    + '<article class="card white cert"><h3>Lifeguard</h3><p class="meta">Certified lifeguard</p></article></div></div>')
 page("education.html", "Education & Skills · Nina Barshai", edu, "mint", "Education &amp; skills", "Education &amp; skills")
 
 # ---------- Contact ----------
 con = band("cream", grid(
-    f'<article class="card blush"><h3>Email</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></article>',
+    f'<article class="card blush"><h3>Email</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a></p><button type="button" class="btn plum copy" data-copy="{EMAIL}">Copy email</button></article>',
     f'<article class="card lav"><h3>LinkedIn</h3><p>{ext(L["li"], "linkedin.com/in/ninabarshai")}</p></article>',
     '<article class="card mint"><h3>Based in</h3><p>Montréal, QC &amp; New York, NY</p></article>'))
 page("contact.html", "Contact · Nina Barshai", con, "plum", "Contact", "Let’s connect",

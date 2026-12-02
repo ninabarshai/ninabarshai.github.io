@@ -8,11 +8,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="script.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html">Nina Barshai</a>
   <nav class="nav" aria-label="Main"><a href="work-experience.html">Work Experience</a><a href="leadership.html">Leadership</a><a href="volunteering.html" aria-current=page>Volunteering</a><a href="education.html">Education &amp; Skills</a><a href="contact.html">Contact</a></nav>
+  <button type="button" class="theme-toggle" aria-label="Switch between light and dark mode" title="Light / dark mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+  </button>
 </div></header>
 <main>
 <section class="band mint hero"><div class="wrap">
@@ -24,11 +29,17 @@
   </div>
   
 </div></section>
-<section class="band white"><div class="wrap"><div class="grid g2"><article class="card lav"><h3>Enactus McGill</h3><p class="meta">Montréal, QC · 2026 – present</p><ul><li>Director of the Marketing Team at Enactus, a student organization that uses entrepreneurial action to create social impact in the Montréal community</li><li>Lead social media, email campaigns and campus outreach</li></ul><p class="visit"><a href="https://enactusmcgill.ssmu.ca/" target="_blank" rel="noopener">Enactus McGill <span aria-hidden=true>↗</span></a></p></article><article class="card soon"><h3>Coming soon</h3><p class="meta">Organization · Role · Dates</p></article><article class="card soon"><h3>Coming soon</h3><p class="meta">Organization · Role · Dates</p></article><article class="card soon"><h3>Coming soon</h3><p class="meta">Organization · Role · Dates</p></article></div></div></section><section class="band coral"><div class="wrap"><h2>Let’s work together</h2><p class="big">Reach out if you’re working on a nonprofit or community project in Montréal or New York.</p><div class="btns"><a class="btn light" href="contact.html">Get in touch</a></div></div></section>
+<section class="band white"><div class="wrap"><div class="grid g2"><article class="card lav reveal"><h3>Enactus McGill</h3><p class="meta">Montréal, QC · 2026 – present</p><ul><li>Director of the Marketing Team at Enactus, a student organization that uses entrepreneurial action to create social impact in the Montréal community</li><li>Lead social media, email campaigns and campus outreach</li></ul><p class="visit"><a href="https://enactusmcgill.ssmu.ca/" target="_blank" rel="noopener">Enactus McGill <span aria-hidden=true>↗</span></a></p><div class="ph-strip" data-gallery><figure class="ph "><button type="button" class="ph-open" aria-label="Open photo: Volunteering"><img src="photos/volunteering-1.jpg" alt="Volunteering" loading="lazy" onerror="this.closest('.ph').classList.add('empty')"><span class="ph-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo coming soon</span></span></button><figcaption>Volunteering</figcaption></figure></div></article><article class="card mint reveal"><h3>REACH Community Service Club — Leader</h3><p class="meta">Kent School · Kent, CT</p><ul><li>Led the school’s community service club, organizing volunteer projects for students</li></ul><div class="ph-strip" data-gallery><figure class="ph "><button type="button" class="ph-open" aria-label="Open photo: REACH community service"><img src="photos/reach-1.jpg" alt="REACH community service" loading="lazy" onerror="this.closest('.ph').classList.add('empty')"><span class="ph-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo coming soon</span></span></button><figcaption>REACH community service</figcaption></figure></div></article><article class="card sun reveal"><h3>Flushing Meadows Corona Park advocacy</h3><p class="meta">Queens, NY · 2021</p><ul><li>Wrote an open letter to the Queens Borough President about chronic flooding and litter in the park</li><li>Shared a petition and encouraged neighbors to get involved in local government</li></ul></article></div></div></section><section class="band coral"><div class="wrap"><h2>Let’s work together</h2><p class="big">Reach out if you’re working on a nonprofit or community project in Montréal or New York.</p><div class="btns"><a class="btn light" href="contact.html">Get in touch</a></div></div></section>
 </main>
 <footer class="foot"><div class="wrap">
   <p>© 2026 Nina Barshai</p>
   <p><a href="mailto:nina@barshai.com">nina@barshai.com</a> · <a href="https://www.linkedin.com/in/ninabarshai" target="_blank" rel="noopener">LinkedIn</a></p>
 </div></footer>
+<dialog class="lightbox" aria-label="Photo viewer">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
+  <button type="button" class="lb-btn lb-next" aria-label="Next photo">›</button>
+  <button type="button" class="lb-btn lb-close" aria-label="Close">×</button>
+</dialog>
 </body>
 </html>
