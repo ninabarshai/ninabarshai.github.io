@@ -1,8 +1,9 @@
 # Nina Barshai — Portfolio
 
-Personal portfolio site at nina.barshai.com. Plain HTML/CSS/JS for GitHub Pages.
+nina.barshai.com currently shows a **coming-soon page** (this `main` branch).
 
-- Page content lives in `_source/build.py`. Edit it, then run `python3 _source/build.py`;
-  the pages are written straight to the repo root.
-- Styles: `style.css`. Interactions (photo viewer, filters, dark mode, animations): `script.js`.
-- Photos: drop files into `photos/` using the names listed in `photos/README.md`.
+The full portfolio lives on the **`full-site`** branch. Edit content there (`_source/build.py`,
+then `python3 _source/build.py`), and add photos to its `photos/` folder.
+
+To launch: merge `full-site` into `main` (or point GitHub Pages at the `full-site` branch in
+Settings → Pages).
