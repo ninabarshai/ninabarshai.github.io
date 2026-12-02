@@ -109,10 +109,9 @@ SKYLINE = """
   <rect width="560" height="420" rx="16" fill="url(#sky)"/>
   <circle cx="300" cy="190" r="86" fill="#D9C29A"/>
   <circle cx="300" cy="190" r="86" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="10"/>
-  <!-- Montréal: Mount Royal and its cross -->
+  <!-- Montréal: Mount Royal -->
   <path d="M250 330 C 330 220, 430 215, 560 300 L560 420 L250 420 Z" fill="url(#hill)"/>
   <path d="M300 330 C 360 270, 440 262, 560 320 L560 420 L300 420Z" fill="#3A4A6E" opacity=".55"/>
-  <g transform="translate(418 214)" fill="#fff"><rect x="-3" y="0" width="6" height="44" rx="2"/><rect x="-14" y="10" width="28" height="6" rx="2"/></g>
   <!-- New York towers -->
   <g>
     <rect x="34" y="170" width="58" height="250" fill="#141D36"/><rect x="34" y="170" width="58" height="250" fill="url(#win)"/>
