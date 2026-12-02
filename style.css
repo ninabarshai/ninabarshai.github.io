@@ -1,25 +1,25 @@
 /*
-VOICE: warm, confident, hospitable — a young professional's portfolio, colourful but tidy.
-IDEA: a two-city guide (New York ↔ Montréal), each page a coloured band like a menu section.
-PICTURE: illustrated skyline scene — NYC towers, Montréal low-rise and Mount Royal under a setting sun.
-COLOUR and TYPE: plum #3D2C8D dominant, coral #FF6F59 accent, pastel blush/sun/mint/lavender cards; Outfit headings, Manrope body.
-LAYOUT: full-width colour bands, content to 1120px, card grids that stack on phones.
+VOICE: polished, warm and professional, a young professional's portfolio.
+IDEA: a two-city story (New York and Montreal) told in calm, alternating bands.
+PICTURE: monochrome navy skyline: NYC towers, Montreal low-rise and Mount Royal.
+COLOUR and TYPE: deep navy #1C2742 with one muted bronze accent #86683A on white and warm grey; Source Serif 4 headings, Manrope body.
+LAYOUT: full-width bands, content to 1120px, white bordered cards that stack on phones.
 */
 :root{
   color-scheme:light dark;
-  --plum:#3D2C8D;--coral:#FF6F59;--ink:light-dark(#1E1B2E,#F3F0FF);--muted:light-dark(#5B5670,#B9B3D6);
-  --bg:light-dark(#ffffff,#15121F);--cream:light-dark(#FFF8EC,#1D1928);--lav:light-dark(#ECE7FF,#2A2345);
-  --blush:light-dark(#FCE4EC,#3A2330);--sun:light-dark(#FFF1C9,#3A3220);--mint:light-dark(#D9F2E6,#1F3A31);
-  --card-white:light-dark(#ffffff,#221D33);--line:light-dark(#C9C2E6,#4B4370);
+  --plum:#1C2742;--coral:light-dark(#86683A,#D2B27C);--ink:light-dark(#1A1F2B,#EEF0F4);--muted:light-dark(#5A6070,#A9B0BE);
+  --bg:light-dark(#ffffff,#12151B);--soft:light-dark(#F6F5F2,#181C23);
+  --cream:var(--soft);--lav:var(--soft);--blush:var(--soft);--sun:var(--soft);--mint:var(--soft);
+  --card-white:light-dark(#ffffff,#1E222B);--line:light-dark(#E2DFD8,#343A47);
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,Manrope,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(40px,6vw,64px);font-weight:700}
 h2{font-size:clamp(28px,3.4vw,40px);font-weight:600}
-h3{font-size:21px;font-weight:600}
+h3{font-family:Manrope,sans-serif;font-size:19px;font-weight:700;line-height:1.3}
 p{margin:0 0 1em}ul{margin:0 0 1em;padding-left:1.2em}li{margin:.3em 0}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
@@ -29,7 +29,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset
 /* header */
 .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent)}
 .top .wrap{display:flex;align-items:center;gap:16px;padding:14px max(5vw,16px);max-width:none}
-.brand{font:700 21px Outfit,sans-serif;text-decoration:none;margin-right:auto}
+.brand{font:600 22px 'Source Serif 4',Georgia,serif;text-decoration:none;margin-right:auto}
 .nav{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:flex-end}
 .theme-toggle{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .theme-toggle svg{width:18px;height:18px}
@@ -41,11 +41,11 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset
 /* bands */
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .plum{background:var(--plum);color:#fff}
-.coral{background:var(--coral);color:#fff}
+.coral{background:var(--plum);color:#fff}
 .mint{background:var(--mint)}.lav{background:var(--lav)}.cream{background:var(--cream)}
 .sun{background:var(--sun)}.blush{background:var(--blush)}.white{background:var(--bg)}
-.eyebrow{font-size:14px;font-weight:700;color:var(--coral);margin-bottom:.6em}
-.plum .eyebrow,.coral .eyebrow{color:#FFD6CC}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:.6em}
+.plum .eyebrow,.coral .eyebrow{color:#D9C29A}
 .mint .eyebrow,.lav .eyebrow{color:var(--plum)}
 :root[data-theme=dark] .mint .eyebrow,:root[data-theme=dark] .lav .eyebrow{color:#C9BEFF}
 .lead{font-size:clamp(19px,2vw,22px);max-width:36em}
@@ -61,7 +61,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset
 /* buttons */
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent}
-.btn.coral{background:var(--coral);color:#fff}
+.btn.coral{background:#fff;color:#1C2742}
 .btn.plum{background:var(--plum);color:#fff}
 .btn.light{background:#fff;color:var(--plum)}
 .btn.ghost{border-color:#fff;color:#fff}
@@ -121,7 +121,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .stat{background:var(--card-white);border-radius:20px;padding:24px}
-.stat .num{display:block;font:700 clamp(40px,5vw,56px)/1 Outfit,sans-serif;color:var(--coral)}
+.stat .num{display:block;font:600 clamp(40px,5vw,56px)/1 'Source Serif 4',Georgia,serif;color:var(--coral)}
 .stat .lbl{display:block;margin-top:8px;font-weight:500}
 
 /* cards lift */
@@ -171,3 +171,34 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset
 .courses{list-style:none;padding:0}
 .courses a{font-weight:700}
 #coursework{scroll-margin-top:90px}
+
+
+/* professional theme: calm cards, navy heroes */
+.card{border-radius:12px;border:1px solid var(--line)}
+.card.blush,.card.sun,.card.mint,.card.lav,.card.white{background:var(--card-white)}
+.card:not(.soon):hover{box-shadow:0 12px 28px -20px rgba(20,28,50,.45)}
+.stat{border:1px solid var(--line);border-radius:12px}
+.stat .num{color:var(--plum)}
+:root[data-theme=dark] .stat .num{color:#D2B27C}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .stat .num{color:#D2B27C}}
+.hero{background:var(--plum);color:#fff}
+.hero .eyebrow{color:#D9C29A!important}
+.chip{border-width:1px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.btn{border-radius:8px}
+.ph-open{border-radius:10px}
+.gallery figcaption{border-radius:0 0 10px 10px}
+.course .code a{border:1px solid var(--line);color:var(--ink)}
+.mint .eyebrow,.lav .eyebrow{color:var(--coral)!important}
+:root[data-theme=dark] .chip{border-color:var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip{border-color:var(--line)}}
+
+/* about + subtle headshot */
+.about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ph.portrait{width:clamp(150px,18vw,210px);max-width:none;margin:6px 0 0}
+.ph.portrait .ph-open{aspect-ratio:4/5;border-radius:12px;box-shadow:0 10px 30px -18px rgba(20,28,50,.5)}
+.ph.portrait figcaption,.ph.portrait.empty{display:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:.4em 0 0}
+.tags li{margin:0;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--card-white)}
+@media (max-width:600px){.about{grid-template-columns:minmax(0,1fr)}}
+.about:has(.ph.portrait.empty){grid-template-columns:minmax(0,1fr)}

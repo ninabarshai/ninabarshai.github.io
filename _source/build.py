@@ -100,34 +100,34 @@ def soon(meta):
 
 
 SKYLINE = """
-<svg class="scene" viewBox="0 0 560 420" role="img" aria-label="Illustration of the New York and Montréal skylines under a setting sun">
+<svg class="scene" viewBox="0 0 560 420" role="img" aria-label="Illustration of the New York and Montréal skylines under an evening sky">
   <defs>
     <pattern id="win" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="6" height="8" rx="1" fill="#FFF1C9" opacity=".85"/></pattern>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A6B"/><stop offset="1" stop-color="#FFC9A8"/></linearGradient>
-    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FCFAE"/><stop offset="1" stop-color="#4FA987"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3756"/><stop offset="1" stop-color="#3A4A70"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#56688F"/><stop offset="1" stop-color="#46577D"/></linearGradient>
   </defs>
-  <rect width="560" height="420" rx="28" fill="url(#sky)"/>
-  <circle cx="300" cy="190" r="86" fill="#FFE08A"/>
+  <rect width="560" height="420" rx="16" fill="url(#sky)"/>
+  <circle cx="300" cy="190" r="86" fill="#D9C29A"/>
   <circle cx="300" cy="190" r="86" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="10"/>
   <!-- Montréal: Mount Royal and its cross -->
   <path d="M250 330 C 330 220, 430 215, 560 300 L560 420 L250 420 Z" fill="url(#hill)"/>
-  <path d="M300 330 C 360 270, 440 262, 560 320 L560 420 L300 420Z" fill="#3E9677" opacity=".55"/>
+  <path d="M300 330 C 360 270, 440 262, 560 320 L560 420 L300 420Z" fill="#3A4A6E" opacity=".55"/>
   <g transform="translate(418 214)" fill="#fff"><rect x="-3" y="0" width="6" height="44" rx="2"/><rect x="-14" y="10" width="28" height="6" rx="2"/></g>
   <!-- New York towers -->
   <g>
-    <rect x="34" y="170" width="58" height="250" fill="#3D2C8D"/><rect x="34" y="170" width="58" height="250" fill="url(#win)"/>
-    <rect x="34" y="170" width="10" height="250" fill="#2B1F66"/>
-    <rect x="100" y="110" width="46" height="310" fill="#5240A8"/><rect x="100" y="110" width="46" height="310" fill="url(#win)"/>
-    <polygon points="100,110 123,62 146,110" fill="#5240A8"/><rect x="121" y="30" width="4" height="36" fill="#5240A8"/>
-    <rect x="100" y="110" width="8" height="310" fill="#3D2C8D"/>
-    <rect x="154" y="200" width="70" height="220" fill="#2B1F66"/><rect x="154" y="200" width="70" height="220" fill="url(#win)"/>
-    <rect x="232" y="250" width="48" height="170" fill="#6A57C4"/><rect x="232" y="250" width="48" height="170" fill="url(#win)"/>
+    <rect x="34" y="170" width="58" height="250" fill="#141D36"/><rect x="34" y="170" width="58" height="250" fill="url(#win)"/>
+    <rect x="34" y="170" width="10" height="250" fill="#0F1629"/>
+    <rect x="100" y="110" width="46" height="310" fill="#1A2440"/><rect x="100" y="110" width="46" height="310" fill="url(#win)"/>
+    <polygon points="100,110 123,62 146,110" fill="#1A2440"/><rect x="121" y="30" width="4" height="36" fill="#1A2440"/>
+    <rect x="100" y="110" width="8" height="310" fill="#141D36"/>
+    <rect x="154" y="200" width="70" height="220" fill="#0F1629"/><rect x="154" y="200" width="70" height="220" fill="url(#win)"/>
+    <rect x="232" y="250" width="48" height="170" fill="#24305A"/><rect x="232" y="250" width="48" height="170" fill="url(#win)"/>
   </g>
   <!-- Montréal low-rise -->
   <g>
-    <rect x="300" y="300" width="64" height="120" fill="#FF6F59"/><rect x="300" y="300" width="64" height="120" fill="url(#win)"/>
-    <rect x="372" y="282" width="52" height="138" fill="#E4553F"/><rect x="372" y="282" width="52" height="138" fill="url(#win)"/>
-    <rect x="432" y="318" width="80" height="102" fill="#FF6F59"/><rect x="432" y="318" width="80" height="102" fill="url(#win)"/>
+    <rect x="300" y="300" width="64" height="120" fill="#2F3E66"/><rect x="300" y="300" width="64" height="120" fill="url(#win)"/>
+    <rect x="372" y="282" width="52" height="138" fill="#283660"/><rect x="372" y="282" width="52" height="138" fill="url(#win)"/>
+    <rect x="432" y="318" width="80" height="102" fill="#2F3E66"/><rect x="432" y="318" width="80" height="102" fill="url(#win)"/>
     <rect x="300" y="300" width="64" height="8" fill="#fff" opacity=".35"/>
   </g>
   <rect y="396" width="560" height="24" fill="#1E1B2E" opacity=".18"/>
@@ -148,7 +148,7 @@ def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_
 <title>{title}</title>
 <meta name="description" content="Nina Barshai — McGill University student in Montréal and New York. Hospitality, events and business.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={VER}">
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <script src="script.js?v={VER}" defer></script>
@@ -162,7 +162,7 @@ def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_
   </button>
 </div></header>
 <main>
-<section class="band {hero_tone} {hero_cls}"><div class="wrap">
+<section class="band plum {hero_cls}"><div class="wrap">
   <div class="hero-text">
     <p class="eyebrow">{eyebrow}</p>
     <h1>{h1}</h1>
@@ -201,15 +201,18 @@ def grid(*cards, cols=3):
 # ---------- Home ----------
 home = (
     band("cream", """
-      <div class="split">
-        <div><p class="eyebrow">About me</p><h2>Hi, I’m Nina.</h2>
-          <div data-gallery>""" + photo("nina.jpg", "Nina Barshai", cls="portrait") + """</div></div>
+      <p class="eyebrow">About me</p>
+      <div class="about">
+        <div data-gallery>""" + photo("nina.jpg", "Nina Barshai", cls="portrait") + """</div>
         <div>
-          <p class="big">I was born and raised in Queens, New York, and I’m now a first-year student at McGill University in Montréal. I’ve spent the last several years working in New York hospitality, and I’m drawn to anything that brings people together: restaurants, events, startups and community work.</p>
-          <p>Outside of class and work, I love to travel, and I do a lot of work with nonprofits and volunteering. Sustainability is an important part of my life.</p>
-          <p>Growing up, I built my own WordPress sites, including a toy vlog and an activist blog about local issues in Queens. That mix of storytelling and community work still shapes what I do, from running social media teams to leading guests through a busy Saturday night service. I’m especially excited about where hospitality meets technology and AI.</p>
+          <h2>Hi, I’m Nina.</h2>
+          <p class="big">I come from a big family and have lived in Queens, New York, my entire life. I went to boarding school at Kent School in Connecticut, which taught me an immense amount of independence. Now I’m studying internationally at McGill University in Montréal, where I’m seeing an entirely new world and a new economy, and I’m completely loving my university experience so far.</p>
+          <p>Alongside school, I’ve spent the last several years working in New York hospitality, from hosting to leading a team as a maître d’. I love to travel, I do a lot of nonprofit and volunteer work, and sustainability is an important part of my life.</p>
+          <p>I’m very open about where my career will take me. I’m interested in:</p>
+          <ul class="tags"><li>Consulting</li><li>Event planning</li><li>Hotels &amp; restaurants</li><li>Hospitality</li><li>Project management</li><li>Teaching</li><li>And much more</li></ul>
+          <p style="margin-top:1em">What I love most is gaining real-world experience outside my studies: hands-on work, making change happen, and shadowing people who are great at what they do.</p>
         </div>
-      </div>""")
+      </div></div>""")
     + band("lav", f"""
       <p class="eyebrow">Current studies</p>
       <h2>{ext(L['mcgill'], 'McGill University')}, Faculty of Arts</h2>
