@@ -152,7 +152,7 @@ def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_
 <title>{title}</title>
 <meta name="description" content="Nina Barshai — McGill University student in Montréal and New York. Hospitality, events and business.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={VER}">
 <script src="script.js?v={VER}" defer></script>
 </head>
@@ -214,7 +214,7 @@ def grid(*cards, cols=3):
 
 # ---------- Home ----------
 home = band("white", """
-      <div id="about"></div><p class="eyebrow">About me</p>
+      <div id="about"></div><p class="eyebrow">About me</p><h2 class="script-h">A little about me</h2>
       <div class="about">
         <div data-gallery>""" + photo("nina.jpg", "Nina Barshai", cls="portrait") + """</div>
         <div>
@@ -225,6 +225,7 @@ home = band("white", """
           <p>Today I’m studying psychology at McGill University in Montréal, where I’m part of several clubs on campus, including Enactus (where I’m Director of the Marketing Team), the Claude Builder Club and the International Management Association.</p>
           <p>I’m very open about where my career will take me, and I’m looking for hands-on roles, shadowing experiences, internships and other opportunities in:</p>
           <ul class="tags"><li>Hospitality</li><li>Hotel management</li><li>Event planning</li><li>Nightlife</li><li>Consulting</li><li>Project management</li><li>Marketing</li><li>Ventures &amp; startups</li><li>Entrepreneurship</li></ul>
+          <p class="signoff">— Nina</p>
         </div>
       </div>""")
 home += band("cream", """
@@ -234,7 +235,7 @@ home += band("white", """
       <div id="projects"></div><h2>Projects</h2>
       <p class="in-progress">Still in progress. Check back soon.</p>""")
 home += band("cream", f"""
-      <div id="contact"></div><h2>Contact me</h2>
+      <div id="contact"></div><h2>Let’s connect</h2>
       <p class="sub">Interested in working together, or have a question? Send me a note and I’ll get back to you.</p>
       <form class="inquiry" action="https://formsubmit.co/{EMAIL}" method="POST">
         <input type="hidden" name="_subject" value="New inquiry from nina.barshai.com">

@@ -2,7 +2,7 @@
 VOICE: polished, warm and professional, a young professional's portfolio.
 IDEA: a two-city story (New York and Montreal) told in calm, alternating bands.
 PICTURE: monochrome navy skyline: NYC towers, Montreal low-rise and Mount Royal.
-COLOUR and TYPE: deep navy #1C2742 with one muted bronze accent #86683A on white and warm grey; Source Serif 4 headings, Jost body.
+COLOUR and TYPE: warm cream #FBF8F3 and sand #F3ECE2, ink #2B2622, terracotta accent #9C5B3C; EB Garamond for everything.
 LAYOUT: full-width bands, content to 1120px, white bordered cards that stack on phones.
 */
 :root{
@@ -15,11 +15,11 @@ LAYOUT: full-width bands, content to 1120px, white bordered cards that stack on 
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'EB Garamond',Georgia,serif;overflow-x:clip}
 h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(40px,6vw,64px);font-weight:700}
 h2{font-size:clamp(28px,3.4vw,40px);font-weight:600}
-h3{font-family:Jost,sans-serif;font-size:19px;font-weight:700;line-height:1.3}
+h3{font-family:'EB Garamond',Georgia,serif;font-size:19px;font-weight:700;line-height:1.3}
 p{margin:0 0 1em}ul{margin:0 0 1em;padding-left:1.2em}li{margin:.3em 0}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
@@ -113,7 +113,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset
 
 /* filter chips */
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
-.chip{font:700 15px Jost,sans-serif;padding:10px 18px;min-height:44px;border-radius:999px;border:2px solid var(--plum);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.chip{font:700 15px 'EB Garamond',Georgia,serif;padding:10px 18px;min-height:44px;border-radius:999px;border:2px solid var(--plum);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
 :root[data-theme=dark] .chip{border-color:#C9BEFF}
 .chip[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
 .chip:hover{transform:translateY(-1px)}
@@ -163,7 +163,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset
 }
 
 /* coursework */
-.course .code{font:700 14px Jost,sans-serif;letter-spacing:.04em;margin-bottom:.4em}
+.course .code{font:700 14px 'EB Garamond',Georgia,serif;letter-spacing:.04em;margin-bottom:.4em}
 .course .code a{color:var(--plum);text-decoration:none;background:color-mix(in srgb,var(--card-white) 70%,transparent);padding:4px 10px;border-radius:999px}
 :root[data-theme=dark] .course .code a{color:#C9BEFF}
 .course .code a:hover{text-decoration:underline}
@@ -206,13 +206,13 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset
 /* ===== Minimal editorial theme (inspired by clean photo-led portfolios) ===== */
 :root{--plum:#1A1A1A;--coral:light-dark(#6B6B6B,#B5B5B5);--ink:light-dark(#1A1A1A,#EDEDED);--muted:light-dark(#5E5E5E,#A8A8A8);
   --soft:light-dark(#F5F5F3,#1A1A1A);--line:light-dark(#E4E4E0,#333);--card-white:light-dark(#fff,#202020);--bg:light-dark(#fff,#121212)}
-h1,h2{font-family:Jost,Jost,sans-serif;font-weight:400;letter-spacing:.02em}
+h1,h2{font-family:'EB Garamond',Georgia,serif;font-weight:400;letter-spacing:.02em}
 h1{text-transform:uppercase;letter-spacing:.12em;font-weight:400}
 .top{background:var(--bg);backdrop-filter:none;border-bottom:0}
 .top .wrap{padding:22px max(5vw,16px)}
-.brand{font:400 17px Jost,sans-serif;text-transform:uppercase;letter-spacing:.42em}
+.brand{font:400 17px 'EB Garamond',Georgia,serif;text-transform:uppercase;letter-spacing:.42em}
 .nav{gap:4px 30px}
-.nav a{font:500 12px Jost,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--ink)}
+.nav a{font:500 12px 'EB Garamond',Georgia,serif;text-transform:uppercase;letter-spacing:.18em;color:var(--ink)}
 .nav a[aria-current=page]{color:var(--muted)}
 .nav a:hover,.nav a[aria-current=page]{box-shadow:none}
 .nav a:hover{color:var(--muted)}
@@ -232,15 +232,15 @@ h1{text-transform:uppercase;letter-spacing:.12em;font-weight:400}
 .photo-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.18) 45%,rgba(0,0,0,0) 70%)}
 .photo-hero-text{position:relative;z-index:1;padding:clamp(48px,11vh,120px) max(7vw,20px) 0;max-width:620px}
 .photo-hero-text h1{font-size:clamp(40px,6vw,64px);letter-spacing:.2em;margin:0 0 .7em;text-shadow:0 2px 20px rgba(0,0,0,.25)}
-.photo-hero-text p{font:400 clamp(18px,1.8vw,21px)/1.6 Jost,sans-serif;letter-spacing:.04em;margin:0 0 1.8em}
+.photo-hero-text p{font:400 clamp(18px,1.8vw,21px)/1.6 'EB Garamond',Georgia,serif;letter-spacing:.04em;margin:0 0 1.8em}
 .photo-hero .btn.light{background:#fff;color:#1A1A1A}
 .photo-hero .btn.ghost{border:1px solid rgba(255,255,255,.8);color:#fff}
-.photo-credit{position:absolute;z-index:1;right:max(5vw,16px);bottom:18px;margin:0;font:400 12px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.photo-credit{position:absolute;z-index:1;right:max(5vw,16px);bottom:18px;margin:0;font:400 12px 'EB Garamond',Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.85)}
 @media (max-width:600px){.photo-hero{height:78vh}.photo-hero img{object-position:40% 40%}.photo-hero::after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.1) 70%)}}
 
 /* footer */
 .foot{position:relative;background:#161616;color:#fff;text-align:center;padding:64px 16px 40px;margin-top:40px}
-.to-top{position:absolute;left:50%;top:0;translate:-50% -50%;width:58px;height:58px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-content:center;justify-items:center;text-decoration:none;font:600 11px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.to-top{position:absolute;left:50%;top:0;translate:-50% -50%;width:58px;height:58px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-content:center;justify-items:center;text-decoration:none;font:600 11px 'EB Garamond',Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
 .to-top svg{width:16px;height:8px;margin-bottom:2px}
 .social{display:flex;justify-content:center;gap:12px;margin-bottom:26px}
 .social a{width:40px;height:40px;border-radius:50%;background:#fff;color:#161616;display:grid;place-items:center}
@@ -258,7 +258,7 @@ main > .band:last-child{padding-bottom:clamp(72px,9vw,110px)}
 }
 .nav a{flex:none}
 .hero .eyebrow{display:none}
-.stat .num{font:300 clamp(40px,5vw,56px)/1 Jost,sans-serif}
+.stat .num{font:300 clamp(40px,5vw,56px)/1 'EB Garamond',Georgia,serif}
 
 /* horizontal banner hero */
 .photo-hero{height:auto;min-height:0;aspect-ratio:12/5;max-height:none}
@@ -285,7 +285,7 @@ main > .band:last-child{padding-bottom:clamp(72px,9vw,110px)}
 
 /* one font everywhere, light only */
 :root{color-scheme:light}
-body{font-family:Jost,system-ui,sans-serif;font-weight:400}
+body{font-family:'EB Garamond',Georgia,serif;font-weight:400}
 button,input,select,textarea{font-family:inherit}
 .theme-toggle{display:none}
 
@@ -294,10 +294,42 @@ button,input,select,textarea{font-family:inherit}
 .inquiry{display:grid;gap:18px;max-width:640px}
 .inquiry .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .inquiry label{display:grid;gap:6px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-.inquiry input,.inquiry textarea{font:400 17px Jost,sans-serif;letter-spacing:normal;text-transform:none;color:var(--ink);background:var(--card-white);border:1px solid var(--line);border-radius:0;padding:12px 14px;min-height:48px;width:100%}
+.inquiry input,.inquiry textarea{font:400 17px 'EB Garamond',Georgia,serif;letter-spacing:normal;text-transform:none;color:var(--ink);background:var(--card-white);border:1px solid var(--line);border-radius:0;padding:12px 14px;min-height:48px;width:100%}
 .inquiry textarea{resize:vertical;min-height:140px}
 .inquiry input:focus,.inquiry textarea:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
 .inquiry .btn{justify-self:start;border:0;cursor:pointer;min-height:48px;padding:0 28px}
 .inquiry .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .inquiry .sent{margin:0;padding:14px 16px;border:1px solid var(--line);background:var(--card-white)}
 @media (max-width:600px){.inquiry .row{grid-template-columns:1fr}}
+
+
+/* ===== Warm, personable theme: one serif family, cream palette ===== */
+:root{--bg:#FBF8F3;--soft:#F3ECE2;--card-white:#FFFDF9;--ink:#2B2622;--muted:#6E655C;--line:#E3D9CC;--plum:#2B2622;--coral:#9C5B3C}
+body{font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.65;background:var(--bg)}
+h1,h2,h3{font-family:'EB Garamond',Georgia,serif}
+h2{font-weight:500;font-size:clamp(32px,3.8vw,44px);letter-spacing:.005em}
+h3{font-weight:600;font-size:21px}
+.script-h{font-style:italic;font-weight:400;margin-top:.1em}
+.top{background:var(--bg)}
+.brand{font:500 18px 'EB Garamond',Georgia,serif;letter-spacing:.36em}
+.nav a{font:500 13px 'EB Garamond',Georgia,serif;letter-spacing:.2em}
+.eyebrow{font:500 13px 'EB Garamond',Georgia,serif;letter-spacing:.22em;color:var(--coral)}
+.photo-hero-text h1{font-weight:400;letter-spacing:.22em}
+.photo-hero-text p{font:italic 400 clamp(19px,1.9vw,23px)/1.5 'EB Garamond',Georgia,serif;letter-spacing:.01em}
+.btn{font:500 14px 'EB Garamond',Georgia,serif;letter-spacing:.16em}
+.btn.plum{background:var(--ink);color:var(--bg)}
+.btn.plum:hover{background:var(--coral)}
+.photo-hero .btn.light{color:var(--ink)}
+.photo-hero .btn.light:hover{background:var(--soft)}
+.big{font-size:clamp(20px,1.8vw,23px);line-height:1.55}
+.tags li{border-radius:999px;background:var(--soft);border-color:transparent;font-size:17px;padding:6px 16px}
+.signoff{font:italic 400 30px/1 'EB Garamond',Georgia,serif;color:var(--coral);margin:28px 0 0}
+.ph.portrait .ph-open{border-radius:200px 200px 14px 14px}
+.in-progress{font-style:italic;font-size:19px;border-color:var(--line);background:var(--card-white)}
+.inquiry label{font:500 13px 'EB Garamond',Georgia,serif;letter-spacing:.16em}
+.inquiry input,.inquiry textarea{font:400 18px 'EB Garamond',Georgia,serif;background:var(--card-white);border-radius:6px}
+.inquiry .btn{border-radius:0}
+.foot{background:#2B2622}
+.to-top{background:var(--bg);font-family:'EB Garamond',Georgia,serif}
+.social a{background:var(--bg);color:#2B2622}
+.sub{color:var(--muted)}
