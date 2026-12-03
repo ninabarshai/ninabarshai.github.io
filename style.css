@@ -288,3 +288,16 @@ main > .band:last-child{padding-bottom:clamp(72px,9vw,110px)}
 body{font-family:Jost,system-ui,sans-serif;font-weight:400}
 button,input,select,textarea{font-family:inherit}
 .theme-toggle{display:none}
+
+/* in-progress + inquiry form */
+.in-progress{margin:0;padding:28px;border:1px dashed var(--line);color:var(--muted);text-align:center;letter-spacing:.04em}
+.inquiry{display:grid;gap:18px;max-width:640px}
+.inquiry .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.inquiry label{display:grid;gap:6px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.inquiry input,.inquiry textarea{font:400 17px Jost,sans-serif;letter-spacing:normal;text-transform:none;color:var(--ink);background:var(--card-white);border:1px solid var(--line);border-radius:0;padding:12px 14px;min-height:48px;width:100%}
+.inquiry textarea{resize:vertical;min-height:140px}
+.inquiry input:focus,.inquiry textarea:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.inquiry .btn{justify-self:start;border:0;cursor:pointer;min-height:48px;padding:0 28px}
+.inquiry .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.inquiry .sent{margin:0;padding:14px 16px;border:1px solid var(--line);background:var(--card-white)}
+@media (max-width:600px){.inquiry .row{grid-template-columns:1fr}}

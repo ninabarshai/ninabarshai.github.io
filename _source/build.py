@@ -47,7 +47,7 @@ def course_card(code, title, term, what, tone):
             f'<p class="code">{course_link(code, code + " <span aria-hidden=true>↗</span>")}</p>'
             f'<h3>{title}</h3><p class="meta">{term} · McGill University</p><p>{what}</p></article>')
 
-NAV = [("#about", "About")]
+NAV = [("#about", "About"), ("#experience", "Experience"), ("#projects", "Projects"), ("#contact", "Contact")]
 ALL_NAV = [("work-experience.html", "Work Experience"), ("leadership.html", "Leadership"),
        ("volunteering.html", "Volunteering"), ("education.html", "Education & Skills"), ("contact.html", "Contact")]
 
@@ -227,6 +227,30 @@ home = band("white", """
           <ul class="tags"><li>Hospitality</li><li>Hotel management</li><li>Event planning</li><li>Nightlife</li><li>Consulting</li><li>Project management</li><li>Marketing</li></ul>
         </div>
       </div>""")
+home += band("cream", """
+      <div id="experience"></div><h2>Experience</h2>
+      <p class="in-progress">Still in progress. Check back soon.</p>""")
+home += band("white", """
+      <div id="projects"></div><h2>Projects</h2>
+      <p class="in-progress">Still in progress. Check back soon.</p>""")
+home += band("cream", f"""
+      <div id="contact"></div><h2>Contact me</h2>
+      <p class="sub">Interested in working together, or have a question? Send me a note and I’ll get back to you.</p>
+      <form class="inquiry" action="https://formsubmit.co/{EMAIL}" method="POST">
+        <input type="hidden" name="_subject" value="New inquiry from nina.barshai.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://nina.barshai.com/?sent=1#contact">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row">
+          <label>First name<input type="text" name="First name" autocomplete="given-name" required></label>
+          <label>Last name<input type="text" name="Last name" autocomplete="family-name" required></label>
+        </div>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Note<textarea name="Note" rows="6" placeholder="Tell me a little about what you have in mind"></textarea></label>
+        <button type="submit" class="btn plum">Send inquiry</button>
+        <p class="sent" role="status" hidden>Thank you! Your note was sent, and I’ll be in touch soon.</p>
+      </form>""")
+
 page("index.html", "Nina Barshai", home, "plum", "McGill University · Montréal &amp; New York", "Nina Barshai",
      "Hospitality, events &amp; business. Born and raised in Queens, New York, and now studying at McGill University in Montréal.",
      '<div class="btns"><a class="btn coral" href="work-experience.html">Work experience</a><a class="btn ghost" href="contact.html">Get in touch</a></div>',

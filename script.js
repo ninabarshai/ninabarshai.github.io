@@ -69,6 +69,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 
+  // Inquiry form: thank-you message after sending
+  if (new URLSearchParams(location.search).get("sent")) {
+    const msg = document.querySelector(".inquiry .sent");
+    if (msg) msg.hidden = false;
+  }
+
   // Copy email
   document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied!"; }
