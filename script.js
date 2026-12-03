@@ -2,14 +2,6 @@
 document.documentElement.classList.add("js");
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Light / dark mode
-  const root = document.documentElement;
-  document.querySelector(".theme-toggle")?.addEventListener("click", () => {
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-  });
-
   // Filter chips: show only items whose data-tag matches
   document.querySelectorAll(".chips").forEach(group => {
     const target = group.parentElement.querySelector("[data-filterable]");
@@ -76,6 +68,12 @@ document.addEventListener("DOMContentLoaded", () => {
     io.unobserve(en.target);
   }), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+  // Inquiry form: thank-you message after sending
+  if (new URLSearchParams(location.search).get("sent")) {
+    const msg = document.querySelector(".inquiry .sent");
+    if (msg) msg.hidden = false;
+  }
 
   // Copy email
   document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {

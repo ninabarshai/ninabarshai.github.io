@@ -47,7 +47,7 @@ def course_card(code, title, term, what, tone):
             f'<p class="code">{course_link(code, code + " <span aria-hidden=true>↗</span>")}</p>'
             f'<h3>{title}</h3><p class="meta">{term} · McGill University</p><p>{what}</p></article>')
 
-NAV = [("#about", "About")]
+NAV = [("#about", "About"), ("#experience", "Experience"), ("#projects", "Projects"), ("#contact", "Contact")]
 ALL_NAV = [("work-experience.html", "Work Experience"), ("leadership.html", "Leadership"),
        ("volunteering.html", "Volunteering"), ("education.html", "Education & Skills"), ("contact.html", "Contact")]
 
@@ -145,25 +145,21 @@ def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fname else ""}>{t}</a>' for h, t in NAV)
     hero_cls = "hero has-art" if hero_art else "hero"
     doc = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="Nina Barshai — McGill University student in Montréal and New York. Hospitality, events and business.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={VER}">
-<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <script src="script.js?v={VER}" defer></script>
 </head>
 <body id="top">
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html" aria-label="Nina Barshai, home">Nina Barshai</a>
   <nav class="nav" aria-label="Main">{nav}</nav>
-  <button type="button" class="theme-toggle" aria-label="Switch between light and dark mode" title="Light / dark mode">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
-  </button>
 </div></header>
 <main>
 {PHOTO_HERO if photo_hero else f'''<section class="band plum {hero_cls}"><div class="wrap">
@@ -202,7 +198,7 @@ PHOTO_HERO = """<section class="photo-hero" aria-label="Welcome">
        alt="Forest Hills Station in Queens, New York, at dusk" fetchpriority="high">
   <div class="photo-hero-text">
     <h1>Welcome</h1>
-    <p>Hospitality, events and business<br>NYC &amp; Montréal</p>
+    <p>McGill University Bachelor of Arts student<br>NYC &amp; Montréal</p>
     <div class="btns"><a class="btn light" href="#about">About me</a></div>
   </div>
 </section>"""
@@ -222,15 +218,40 @@ home = band("white", """
       <div class="about">
         <div data-gallery>""" + photo("nina.jpg", "Nina Barshai", cls="portrait") + """</div>
         <div>
-          <p class="big">I come from a big, close-knit family with Greek and Belarusian roots, and I’ve lived in Queens, New York, my entire life. Outside of my studies, I love to travel, work out, host friends and go to DJ sets. Back home, you’ll find me hiking and horseback riding with my family in Woodstock, New York; swimming, surfing and boogie boarding on Long Beach; and spending time with my sisters whenever I can.</p>
+          <p class="big">I come from a big, close-knit family with Greek and Belarusian roots, and I’ve lived in Queens, New York, my entire life. Outside of my studies, I love to travel, work out, host friends, go to DJ sets, and spend my free time on nonprofit and volunteer work. Back home, you’ll find me hiking and horseback riding with my family in Woodstock, New York; swimming, surfing and boogie boarding on Long Beach; and spending time with my sisters whenever I can.</p>
           <p>In junior high, I attended the United Nations International School, where learning alongside classmates from around the world broadened my perspective and led me to Model UN. Around the same time, I started a personal blog on local politics and community issues, and spent much of my free time writing and getting involved in social activism. I also competed in figure skating for more than ten years (early mornings on the ice before school were the norm) and began playing competitive club and beach volleyball in eighth grade.</p>
-          <p>I was the first in my family to attend boarding school, at Kent School in Connecticut, and I couldn’t have loved it more. I tried everything from mountain biking, ice hockey and lacrosse to the Solar Car team and the NASA Rover Challenge, wrote for the school newspaper, and served as a writing peer tutor. Kent made me remarkably independent, and I feel very lucky to have had that experience. My love for event planning truly began when my grade elected me Form Representative (essentially class president) in my sophomore and junior years.</p>
+          <p>I was the first in my family to attend boarding school, at Kent School in Connecticut, and I couldn’t have loved it more. I tried everything from mountain biking, ice hockey and lacrosse to the Solar Car team and the NASA Rover Challenge, wrote for the school newspaper, and served as a writing peer tutor. I was a very active member of the community, and did a lot of community service at a nursing home near campus, where I spent time teaching older ladies how to bedazzle! Kent made me remarkably independent, and I feel very lucky to have had that experience. My love for event planning truly began when my grade elected me Form Representative (essentially class president) in my sophomore and junior years.</p>
           <p>That role showed me how much I enjoy creating experiences and bringing people together, which led me into hospitality. I’ve since worked at two New York City restaurants, Au Za’atar in Midtown and Kyma in Hudson Yards. The work has brought me so much joy and made me genuinely passionate about the field.</p>
-          <p>Today I’m studying psychology at McGill University in Montréal, where I’m part of several clubs on campus, including Enactus (where I’m Director of the Marketing Team), the Claude Builder Club and the International Management Association.</p>
+          <p>Today I’m studying psychology at McGill University in Montréal, where I’m involved on campus with Enactus (where I’m Director of the Marketing Team), the Claude Builder Club and the International Management Association.</p>
           <p>I’m very open about where my career will take me, and I’m looking for hands-on roles, shadowing experiences, internships and other opportunities in:</p>
-          <ul class="tags"><li>Hospitality</li><li>Hotel management</li><li>Event planning</li><li>Nightlife</li><li>Consulting</li><li>Project management</li><li>Marketing</li></ul>
+          <ul class="tags"><li>Hospitality</li><li>Hotel management</li><li>Event planning</li><li>Nightlife</li><li>Consulting</li><li>Project management</li><li>Marketing</li><li>Ventures &amp; startups</li><li>Entrepreneurship</li></ul>
+          <p class="signoff">— Nina</p>
         </div>
       </div>""")
+home += band("cream", """
+      <div id="experience"></div><h2>Experience</h2>
+      <p class="in-progress">Still in progress. Check back soon.</p>""")
+home += band("white", """
+      <div id="projects"></div><h2>Projects</h2>
+      <p class="in-progress">Still in progress. Check back soon.</p>""")
+home += band("cream", f"""
+      <div id="contact"></div><h2>Let’s connect</h2>
+      <p class="sub">Interested in working together, or have a question? Send me a note and I’ll get back to you.</p>
+      <form class="inquiry" action="https://formsubmit.co/{EMAIL}" method="POST">
+        <input type="hidden" name="_subject" value="New inquiry from nina.barshai.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://nina.barshai.com/?sent=1#contact">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row">
+          <label>First name<input type="text" name="First name" autocomplete="given-name" required></label>
+          <label>Last name<input type="text" name="Last name" autocomplete="family-name" required></label>
+        </div>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Note<textarea name="Note" rows="6" placeholder="Tell me a little about what you have in mind"></textarea></label>
+        <button type="submit" class="btn plum">Send inquiry</button>
+        <p class="sent" role="status" hidden>Thank you! Your note was sent, and I’ll be in touch soon.</p>
+      </form>""")
+
 page("index.html", "Nina Barshai", home, "plum", "McGill University · Montréal &amp; New York", "Nina Barshai",
      "Hospitality, events &amp; business. Born and raised in Queens, New York, and now studying at McGill University in Montréal.",
      '<div class="btns"><a class="btn coral" href="work-experience.html">Work experience</a><a class="btn ghost" href="contact.html">Get in touch</a></div>',
