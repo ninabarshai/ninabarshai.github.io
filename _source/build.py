@@ -136,7 +136,7 @@ SKYLINE = """
 </svg>"""
 
 
-def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_extra="", hero_art=""):
+def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_extra="", hero_art="", photo_hero=False):
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fname else ""}>{t}</a>' for h, t in NAV)
     hero_cls = "hero has-art" if hero_art else "hero"
     doc = f"""<!DOCTYPE html>
@@ -147,21 +147,21 @@ def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_
 <title>{title}</title>
 <meta name="description" content="Nina Barshai — McGill University student in Montréal and New York. Hospitality, events and business.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={VER}">
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <script src="script.js?v={VER}" defer></script>
 </head>
-<body>
+<body id="top">
 <header class="top"><div class="wrap">
-  <a class="brand" href="index.html">Nina Barshai</a>
+  <a class="brand" href="index.html" aria-label="Nina Barshai, home">Nina Barshai</a>
   <nav class="nav" aria-label="Main">{nav}</nav>
   <button type="button" class="theme-toggle" aria-label="Switch between light and dark mode" title="Light / dark mode">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
   </button>
 </div></header>
 <main>
-<section class="band plum {hero_cls}"><div class="wrap">
+{PHOTO_HERO if photo_hero else f'''<section class="band plum {hero_cls}"><div class="wrap">
   <div class="hero-text">
     <p class="eyebrow">{eyebrow}</p>
     <h1>{h1}</h1>
@@ -169,13 +169,17 @@ def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_
     {hero_extra}
   </div>
   {hero_art}
-</div></section>
+</div></section>'''}
 {body}
 </main>
-<footer class="foot"><div class="wrap">
+<footer class="foot">
+  <a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M2 11 12 2l10 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Top</span></a>
+  <div class="social">
+    <a href="{L['li']}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 8.5h3V19H5zM6.5 4a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 8.5h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.6 2 3.6 4.62V19h-3v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.95 1.32-1.95 2.69V19H10z"/></svg></a>
+    <a href="mailto:{EMAIL}" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 6h16v12H4z M4 7l8 6 8-6"/></svg></a>
+  </div>
   <p>© 2026 Nina Barshai</p>
-  <p><a href="mailto:{EMAIL}">{EMAIL}</a> · {ext(L['li'], 'LinkedIn')}</p>
-</div></footer>
+</footer>
 <dialog class="lightbox" aria-label="Photo viewer">
   <figure><img alt=""><figcaption></figcaption></figure>
   <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
@@ -189,6 +193,18 @@ def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_
         f.write(doc)
 
 
+PHOTO_HERO = """<section class="photo-hero" aria-label="Welcome">
+  <img src="photos/hero-forest-hills.jpg" srcset="photos/hero-forest-hills-sm.jpg 1200w, photos/hero-forest-hills.jpg 2400w" sizes="100vw"
+       alt="Forest Hills Station in Queens, New York, at dusk" fetchpriority="high">
+  <div class="photo-hero-text">
+    <h1>Welcome</h1>
+    <p>Hospitality, events and business,<br>from Queens to Montréal.</p>
+    <div class="btns"><a class="btn light" href="work-experience.html">Work experience</a><a class="btn ghost" href="contact.html">Get in touch</a></div>
+  </div>
+  <p class="photo-credit">Forest Hills, Queens</p>
+</section>"""
+
+
 def band(tone, inner):
     return f'<section class="band {tone}"><div class="wrap">{inner}</div></section>'
 
@@ -199,7 +215,7 @@ def grid(*cards, cols=3):
 
 # ---------- Home ----------
 home = (
-    band("cream", """
+    band("white", """
       <p class="eyebrow">About me</p>
       <div class="about">
         <div data-gallery>""" + photo("nina.jpg", "Nina Barshai", cls="portrait") + """</div>
@@ -246,13 +262,13 @@ home = (
         '<article class="card lav"><h3>Nonprofits &amp; volunteering</h3><p>I do a lot of work with nonprofits and volunteering, in school and in my community.</p></article>',
         '<article class="card mint"><h3>Sustainability</h3><p>An important part of my life and of how I think about building things.</p></article>',
         '<article class="card blush"><h3>Marketing &amp; storytelling</h3><p>Social media, content and campaigns that bring communities together.</p></article>')}""")
-    + band("coral", '<h2>Explore my portfolio</h2><div class="btns">' + "".join(
-        f'<a class="btn light" href="{h}">{t}</a>' for h, t in NAV) + "</div>")
+    + band("cream", '<h2>Explore my portfolio</h2><div class="btns">' + "".join(
+        f'<a class="btn plum" href="{h}">{t}</a>' for h, t in NAV) + "</div>")
 )
 page("index.html", "Nina Barshai", home, "plum", "McGill University · Montréal &amp; New York", "Nina Barshai",
      "Hospitality, events &amp; business. Born and raised in Queens, New York, and now studying at McGill University in Montréal.",
      '<div class="btns"><a class="btn coral" href="work-experience.html">Work experience</a><a class="btn ghost" href="contact.html">Get in touch</a></div>',
-     SKYLINE)
+     photo_hero=True)
 
 # ---------- Work experience ----------
 STATS = band("lav", '<div class="stats">' + "".join(
