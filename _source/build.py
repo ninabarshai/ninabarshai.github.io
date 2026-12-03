@@ -47,9 +47,9 @@ def course_card(code, title, term, what, tone):
             f'<p class="code">{course_link(code, code + " <span aria-hidden=true>↗</span>")}</p>'
             f'<h3>{title}</h3><p class="meta">{term} · McGill University</p><p>{what}</p></article>')
 
-NAV = [("work-experience.html", "Work Experience"), ("leadership.html", "Leadership"),
-       ("volunteering.html", "Volunteering"), ("education.html", "Education &amp; Skills"),
-       ("contact.html", "Contact")]
+NAV = [("#about", "About")]
+ALL_NAV = [("work-experience.html", "Work Experience"), ("leadership.html", "Leadership"),
+       ("volunteering.html", "Volunteering"), ("education.html", "Education & Skills"), ("contact.html", "Contact")]
 
 
 def ext(url, text, cls=""):
@@ -136,7 +136,12 @@ SKYLINE = """
 </svg>"""
 
 
+ACTIVE = {"index.html"}  # pages currently published; add others back when ready
+
+
 def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_extra="", hero_art="", photo_hero=False):
+    if fname not in ACTIVE:
+        return
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fname else ""}>{t}</a>' for h, t in NAV)
     hero_cls = "hero has-art" if hero_art else "hero"
     doc = f"""<!DOCTYPE html>
@@ -176,7 +181,6 @@ def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_
   <a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M2 11 12 2l10 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Top</span></a>
   <div class="social">
     <a href="{L['li']}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 8.5h3V19H5zM6.5 4a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 8.5h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.6 2 3.6 4.62V19h-3v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.95 1.32-1.95 2.69V19H10z"/></svg></a>
-    <a href="mailto:{EMAIL}" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 6h16v12H4z M4 7l8 6 8-6"/></svg></a>
   </div>
   <p>© 2026 Nina Barshai</p>
 </footer>
@@ -199,7 +203,7 @@ PHOTO_HERO = """<section class="photo-hero" aria-label="Welcome">
   <div class="photo-hero-text">
     <h1>Welcome</h1>
     <p>Hospitality, events and business,<br>from Queens to Montréal.</p>
-    <div class="btns"><a class="btn light" href="work-experience.html">Work experience</a><a class="btn ghost" href="contact.html">Get in touch</a></div>
+    <div class="btns"><a class="btn light" href="#about">About me</a></div>
   </div>
   <p class="photo-credit">Forest Hills, Queens</p>
 </section>"""
@@ -214,57 +218,20 @@ def grid(*cards, cols=3):
 
 
 # ---------- Home ----------
-home = (
-    band("white", """
-      <p class="eyebrow">About me</p>
+home = band("white", """
+      <div id="about"></div><p class="eyebrow">About me</p>
       <div class="about">
         <div data-gallery>""" + photo("nina.jpg", "Nina Barshai", cls="portrait") + """</div>
         <div>
-          <p class="big">I come from a big, close-knit family with Greek and Belarusian roots, and I’ve lived in Queens, New York, my entire life. Family has always been at the centre of everything I do, and growing up between cultures taught me to feel at home with all kinds of people.</p>
-          <p>I went to boarding school at Kent School in Connecticut, which taught me an immense amount of independence. Now I’m studying internationally at McGill University in Montréal.</p>
-          <p>Alongside school, I’ve spent the last several years working in New York hospitality, from hosting to leading a team as a maître d’. I love to travel, I do a lot of nonprofit and volunteer work, and sustainability is an important part of my life.</p>
+          <p class="big">I come from a big, close-knit family with Greek and Belarusian roots, and I’ve lived in Queens, New York, my entire life.</p>
+          <p>In junior high I attended the United Nations International School, where meeting people from so many different backgrounds widened my view of the world and got me deeply involved in Model UN. I also started my own blog on local politics and community issues, and spent much of my free time on writing and social activism. Outside the classroom, I figure skated competitively for more than ten years (think early wake-ups and ice time before school) and began playing competitive club and beach volleyball in eighth grade.</p>
+          <p>I was the first in my family to go to boarding school, at Kent School in Connecticut, and I couldn’t have loved it more. I tried everything from mountain biking, ice hockey and lacrosse to the Solar Car team and the NASA Rover Challenge, wrote for the school newspaper and became a writing peer tutor. Being elected Form Representative (essentially class president) by my grade in sophomore and junior year is where my event planning really began. I discovered how much I love to plan, create and bring people together, and that summer I stepped into the hospitality world. I haven’t looked back.</p>
+          <p>Today I’m studying psychology at McGill University in Montréal. Outside class I love to travel, work out, host my friends and go to DJ sets. Back home, you’ll find me hiking and horseback riding with my family in upstate New York, swimming, surfing and boogie boarding at Long Beach, and spending time with my sisters.</p>
           <p>I’m very open about where my career will take me. I’m interested in:</p>
           <ul class="tags"><li>Consulting</li><li>Event planning</li><li>Hotels &amp; restaurants</li><li>Hospitality</li><li>Project management</li><li>Teaching</li><li>And much more</li></ul>
           <p style="margin-top:1em">What I love most is gaining real-world experience outside my studies: hands-on work, making change happen, and shadowing people who are great at what they do.</p>
         </div>
-      </div></div>""")
-    + band("lav", f"""
-      <p class="eyebrow">Current studies</p>
-      <h2>{ext(L['mcgill'], 'McGill University')}, Faculty of Arts</h2>
-      <p class="sub">B.A., first year (U0) · Intended major in Psychology, intended minor in Management · 2026–2030</p>
-      {grid(
-        '<article class="card white"><h3>Coursework</h3>' + "".join(
-            f'<p class="term">{t}</p><ul class="courses">' + "".join(
-                f"<li>{course_link(c)} {n}</li>" for c, n, tt, _ in COURSES if tt == t) + "</ul>"
-            for t in ("Fall 2026", "Winter 2027")) + '<p class="visit"><a href="education.html#coursework">What I’m doing in each course →</a></p></article>',
-        f'<article class="card white"><h3>Course projects</h3><ul><li><strong>Mccup</strong> ({course_link("BUSA 303")}): marketing team for our class venture</li><li><strong>Oura Ring in India</strong> ({course_link("BUSA 356")}): market-entry analysis; I wrote the product and service section</li><li><strong>Cyprus</strong> ({course_link("BUSA 356")}): PESTEL and business-climate analysis</li></ul></article>',
-        f'<article class="card white"><h3>On campus</h3><ul><li>{ext(L["enactus"], "Enactus McGill")}, Director of the Marketing Team</li><li>{ext(L["mwil"], "McGill Women in Leadership")}</li><li>International Business Club</li><li>Girls Who Code McGill</li><li>Claude Builder Club</li></ul></article>')}""")
-    + band("cream", f"""
-      <p class="eyebrow">Snapshots</p><h2>Moments along the way</h2>
-      <p class="sub">A few pictures from work, campus, travel and the causes I care about. Click any photo to see it bigger.</p>
-      {chips(("all", "All"), ("work", "Hospitality &amp; work"), ("campus", "McGill"), ("travel", "Travel"), ("give", "Volunteering"))}
-      <div class="gallery" data-gallery data-filterable>
-        {photo("gallery-1.jpg", "Hospitality in New York", "work")}
-        {photo("gallery-2.jpg", "Life at McGill", "campus")}
-        {photo("gallery-3.jpg", "On the road", "travel")}
-        {photo("gallery-4.jpg", "Giving back", "give")}
-        {photo("gallery-5.jpg", "Events and nights out", "work")}
-        {photo("gallery-6.jpg", "Montréal", "campus")}
-        {photo("gallery-7.jpg", "Somewhere new", "travel")}
-        {photo("gallery-8.jpg", "Community work", "give")}
       </div>""")
-    + band("white", f"""
-      <p class="eyebrow">Interests</p><h2>What I care about</h2>
-      {grid(
-        '<article class="card blush"><h3>Hospitality &amp; events</h3><p>Creating great guest experiences, from busy dining rooms to private events and nightlife.</p></article>',
-        '<article class="card sun"><h3>Startups &amp; consulting</h3><p>Ventures, entrepreneurship and business strategy. I’m part of Enactus and hope to get more involved with McGill’s startup community.</p></article>',
-        '<article class="card mint"><h3>Travel</h3><p>Seeing new places, meeting new people and learning how other cultures live and host.</p></article>',
-        '<article class="card lav"><h3>Nonprofits &amp; volunteering</h3><p>I do a lot of work with nonprofits and volunteering, in school and in my community.</p></article>',
-        '<article class="card mint"><h3>Sustainability</h3><p>An important part of my life and of how I think about building things.</p></article>',
-        '<article class="card blush"><h3>Marketing &amp; storytelling</h3><p>Social media, content and campaigns that bring communities together.</p></article>')}""")
-    + band("cream", '<h2>Explore my portfolio</h2><div class="btns">' + "".join(
-        f'<a class="btn plum" href="{h}">{t}</a>' for h, t in NAV) + "</div>")
-)
 page("index.html", "Nina Barshai", home, "plum", "McGill University · Montréal &amp; New York", "Nina Barshai",
      "Hospitality, events &amp; business. Born and raised in Queens, New York, and now studying at McGill University in Montréal.",
      '<div class="btns"><a class="btn coral" href="work-experience.html">Work experience</a><a class="btn ghost" href="contact.html">Get in touch</a></div>',
