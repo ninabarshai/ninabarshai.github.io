@@ -220,7 +220,7 @@ home = (
       <div class="about">
         <div data-gallery>""" + photo("nina.jpg", "Nina Barshai", cls="portrait") + """</div>
         <div>
-          <p class="big">I come from a big, close-knit family with Greek and Belarusian roots. My parents immigrated to New York, and I’ve lived in Queens my entire life. Family has always been at the centre of everything I do, and growing up between cultures (I understand some Greek and Russian) taught me to feel at home with all kinds of people.</p>
+          <p class="big">I come from a big, close-knit family with Greek and Belarusian roots, and I’ve lived in Queens, New York, my entire life. Family has always been at the centre of everything I do, and growing up between cultures (I understand some Greek and Russian) taught me to feel at home with all kinds of people.</p>
           <p>I went to boarding school at Kent School in Connecticut, which taught me an immense amount of independence. Now I’m studying internationally at McGill University in Montréal, where I’m seeing an entirely new world and a new economy, and I’m completely loving my university experience so far.</p>
           <p>Alongside school, I’ve spent the last several years working in New York hospitality, from hosting to leading a team as a maître d’. I love to travel, I do a lot of nonprofit and volunteer work, and sustainability is an important part of my life.</p>
           <p>I’m very open about where my career will take me. I’m interested in:</p>
