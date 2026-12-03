@@ -198,7 +198,7 @@ PHOTO_HERO = """<section class="photo-hero" aria-label="Welcome">
        alt="Forest Hills Station in Queens, New York, at dusk" fetchpriority="high">
   <div class="photo-hero-text">
     <h1>Welcome</h1>
-    <p>Hospitality, events and business<br>NYC &amp; Montréal</p>
+    <p>McGill University Bachelor of Arts student<br>NYC &amp; Montréal</p>
     <div class="btns"><a class="btn light" href="#about">About me</a></div>
   </div>
 </section>"""
@@ -224,7 +224,7 @@ home = band("white", """
           <p>That role showed me how much I enjoy creating experiences and bringing people together, which led me into hospitality. I’ve since worked at two New York City restaurants, Au Za’atar in Midtown and Kyma in Hudson Yards. The work has brought me so much joy and made me genuinely passionate about the field.</p>
           <p>Today I’m studying psychology at McGill University in Montréal, where I’m part of several clubs on campus, including Enactus (where I’m Director of the Marketing Team), the Claude Builder Club and the International Management Association.</p>
           <p>I’m very open about where my career will take me, and I’m looking for hands-on roles, shadowing experiences, internships and other opportunities in:</p>
-          <ul class="tags"><li>Hospitality</li><li>Hotel management</li><li>Event planning</li><li>Nightlife</li><li>Consulting</li><li>Project management</li><li>Marketing</li></ul>
+          <ul class="tags"><li>Hospitality</li><li>Hotel management</li><li>Event planning</li><li>Nightlife</li><li>Consulting</li><li>Project management</li><li>Marketing</li><li>Ventures &amp; startups</li><li>Entrepreneurship</li></ul>
         </div>
       </div>""")
 home += band("cream", """
