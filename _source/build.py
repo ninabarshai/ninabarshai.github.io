@@ -202,10 +202,9 @@ PHOTO_HERO = """<section class="photo-hero" aria-label="Welcome">
        alt="Forest Hills Station in Queens, New York, at dusk" fetchpriority="high">
   <div class="photo-hero-text">
     <h1>Welcome</h1>
-    <p>Hospitality, events and business,<br>from Queens to Montréal.</p>
+    <p>Hospitality, events and business<br>NYC &amp; Montréal</p>
     <div class="btns"><a class="btn light" href="#about">About me</a></div>
   </div>
-  <p class="photo-credit">Forest Hills, Queens</p>
 </section>"""
 
 
@@ -224,13 +223,12 @@ home = band("white", """
         <div data-gallery>""" + photo("nina.jpg", "Nina Barshai", cls="portrait") + """</div>
         <div>
           <p class="big">I come from a big, close-knit family with Greek and Belarusian roots, and I’ve lived in Queens, New York, my entire life. Outside of my studies, I love to travel, work out, host friends and go to DJ sets. Back home, you’ll find me hiking and horseback riding with my family in Woodstock, New York, swimming, surfing and boogie boarding at Long Beach, and spending time with my sisters whenever I can.</p>
-          <p>In junior high I attended the United Nations International School, where learning alongside classmates from around the world broadened my perspective and led me to Model UN. Around the same time, I started a personal blog on local politics and community issues, and spent much of my free time writing and getting involved in social activism. Outside the classroom, I competed in figure skating for more than ten years (early mornings on the ice before school were the norm) and began playing competitive club and beach volleyball in eighth grade.</p>
-          <p>I was the first in my family to attend boarding school, at Kent School in Connecticut, and I couldn’t have loved it more. I tried everything from mountain biking, ice hockey and lacrosse to the Solar Car team and the NASA Rover Challenge, wrote for the school newspaper, and served as a writing peer tutor. Being elected Form Representative (essentially class president) by my grade in sophomore and junior year is where my love for event planning truly began. Kent made me remarkably independent, and I feel very lucky to have had that experience.</p>
-          <p>Planning for my class showed me how much I love to plan, create and bring people together, and that led me into hospitality. I’ve since worked at two New York City restaurants, Au Za’atar in Midtown and Kyma in Hudson Yards. The work has brought me so much joy and made me genuinely passionate about the field.</p>
+          <p>In junior high I attended the United Nations International School, where learning alongside classmates from around the world broadened my perspective and led me to Model UN. Around the same time, I started a personal blog on local politics and community issues, and spent much of my free time writing and getting involved in social activism. I also competed in figure skating for more than ten years (early mornings on the ice before school were the norm) and began playing competitive club and beach volleyball in eighth grade.</p>
+          <p>I was the first in my family to attend boarding school, at Kent School in Connecticut, and I couldn’t have loved it more. I tried everything from mountain biking, ice hockey and lacrosse to the Solar Car team and the NASA Rover Challenge, wrote for the school newspaper, and served as a writing peer tutor. Kent made me remarkably independent, and I feel very lucky to have had that experience. Being elected Form Representative (essentially class president) by my grade in sophomore and junior year is where my love for event planning truly began.</p>
+          <p>That role showed me how much I enjoy creating experiences and bringing people together, which led me into hospitality. I’ve since worked at two New York City restaurants, Au Za’atar in Midtown and Kyma in Hudson Yards. The work has brought me so much joy and made me genuinely passionate about the field.</p>
           <p>Today I’m studying psychology at McGill University in Montréal, where I’m part of several clubs on campus, including Enactus (as Director of the Marketing Team), the Claude Builder Club and the International Management Association.</p>
           <p>I’m very open about where my career will take me, and I’m looking for hands-on roles, shadowing experiences, internships and other opportunities in:</p>
           <ul class="tags"><li>Hospitality</li><li>Hotel management</li><li>Event planning</li><li>Nightlife</li><li>Consulting</li><li>Project management</li><li>Marketing</li></ul>
-          <p style="margin-top:1em">What I love most is gaining real-world experience outside my studies: hands-on work, making change happen, and shadowing people who are great at what they do.</p>
         </div>
       </div>""")
 page("index.html", "Nina Barshai", home, "plum", "McGill University · Montréal &amp; New York", "Nina Barshai",
