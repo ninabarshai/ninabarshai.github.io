@@ -278,3 +278,7 @@ main > .band:last-child{padding-bottom:clamp(72px,9vw,110px)}
 }
 .ph.portrait{width:clamp(240px,28vw,360px)}
 .about{gap:clamp(28px,4.5vw,64px)}
+@media (min-width:601px){
+  .about > [data-gallery]{position:sticky;top:110px;align-self:start}
+  .ph.portrait{width:min(clamp(240px,28vw,360px),calc((100vh - 150px) * .8))}
+}
