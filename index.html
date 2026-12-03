@@ -3,37 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nina Barshai · Coming soon</title>
-<meta name="description" content="Nina Barshai, McGill University student in Montréal and New York. Portfolio launching soon.">
+<title>Nina Barshai</title>
+<meta name="description" content="Nina Barshai — McGill University student in Montréal and New York. Hospitality, events and business.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{color-scheme:light dark}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 20px;background:#1C2742;color:#fff;font:17px/1.6 Manrope,system-ui,sans-serif}
-  main{max-width:560px;text-align:center}
-  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#D9C29A;margin:0 0 18px}
-  h1{font:600 clamp(44px,8vw,68px)/1.05 'Source Serif 4',Georgia,serif;margin:0 0 18px}
-  p{margin:0 0 28px;color:#D5DAE6;font-size:19px}
-  .rule{width:56px;height:2px;background:#D9C29A;margin:0 auto 28px;border:0}
-  .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.55)}
-  a.primary{background:#fff;color:#1C2742;border-color:#fff}
-  a:hover{filter:brightness(1.08)}
-  a:focus-visible{outline:3px solid #D9C29A;outline-offset:3px}
-  footer{margin-top:40px;font-size:14px;color:#9EA8BE}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=202612031602">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="script.js?v=202612031602" defer></script>
 </head>
-<body>
+<body id="top">
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Nina Barshai, home">Nina Barshai</a>
+  <nav class="nav" aria-label="Main"><a href="#about">About</a></nav>
+  <button type="button" class="theme-toggle" aria-label="Switch between light and dark mode" title="Light / dark mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+  </button>
+</div></header>
 <main>
-  <p class="eyebrow">McGill University · Montréal &amp; New York</p>
-  <h1>Nina Barshai</h1>
-  <hr class="rule">
-  <p>My portfolio is coming soon. In the meantime, I’d love to connect.</p>
-  <div class="links">
-    <a class="primary" href="https://www.linkedin.com/in/ninabarshai" target="_blank" rel="noopener">Connect on LinkedIn</a>
+<section class="photo-hero" aria-label="Welcome">
+  <img src="photos/hero-forest-hills.jpg" srcset="photos/hero-forest-hills-sm.jpg 1200w, photos/hero-forest-hills.jpg 2400w" sizes="100vw"
+       alt="Forest Hills Station in Queens, New York, at dusk" fetchpriority="high">
+  <div class="photo-hero-text">
+    <h1>Welcome</h1>
+    <p>Hospitality, events and business<br>NYC &amp; Montréal</p>
+    <div class="btns"><a class="btn light" href="#about">About me</a></div>
   </div>
-  <footer>© 2026 Nina Barshai</footer>
+</section>
+<section class="band white"><div class="wrap">
+      <div id="about"></div><p class="eyebrow">About me</p>
+      <div class="about">
+        <div data-gallery><figure class="ph portrait"><button type="button" class="ph-open" aria-label="Open photo: Nina Barshai"><img src="photos/nina.jpg" alt="Nina Barshai" loading="lazy" onerror="this.closest('.ph').classList.add('empty')"><span class="ph-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo coming soon</span></span></button><figcaption>Nina Barshai</figcaption></figure></div>
+        <div>
+          <p class="big">I come from a big, close-knit family with Greek and Belarusian roots, and I’ve lived in Queens, New York, my entire life. Outside of my studies, I love to travel, work out, host friends and go to DJ sets. Back home, you’ll find me hiking and horseback riding with my family in Woodstock, New York; swimming, surfing and boogie boarding on Long Beach; and spending time with my sisters whenever I can.</p>
+          <p>In junior high, I attended the United Nations International School, where learning alongside classmates from around the world broadened my perspective and led me to Model UN. Around the same time, I started a personal blog on local politics and community issues, and spent much of my free time writing and getting involved in social activism. I also competed in figure skating for more than ten years (early mornings on the ice before school were the norm) and began playing competitive club and beach volleyball in eighth grade.</p>
+          <p>I was the first in my family to attend boarding school, at Kent School in Connecticut, and I couldn’t have loved it more. I tried everything from mountain biking, ice hockey and lacrosse to the Solar Car team and the NASA Rover Challenge, wrote for the school newspaper, and served as a writing peer tutor. Kent made me remarkably independent, and I feel very lucky to have had that experience. My love for event planning truly began when my grade elected me Form Representative (essentially class president) in my sophomore and junior years.</p>
+          <p>That role showed me how much I enjoy creating experiences and bringing people together, which led me into hospitality. I’ve since worked at two New York City restaurants, Au Za’atar in Midtown and Kyma in Hudson Yards. The work has brought me so much joy and made me genuinely passionate about the field.</p>
+          <p>Today I’m studying psychology at McGill University in Montréal, where I’m part of several clubs on campus, including Enactus (where I’m Director of the Marketing Team), the Claude Builder Club and the International Management Association.</p>
+          <p>I’m very open about where my career will take me, and I’m looking for hands-on roles, shadowing experiences, internships and other opportunities in:</p>
+          <ul class="tags"><li>Hospitality</li><li>Hotel management</li><li>Event planning</li><li>Nightlife</li><li>Consulting</li><li>Project management</li><li>Marketing</li></ul>
+        </div>
+      </div></div></section>
 </main>
+<footer class="foot">
+  <a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M2 11 12 2l10 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Top</span></a>
+  <div class="social">
+    <a href="https://www.linkedin.com/in/ninabarshai" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 8.5h3V19H5zM6.5 4a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 8.5h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.6 2 3.6 4.62V19h-3v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.95 1.32-1.95 2.69V19H10z"/></svg></a>
+  </div>
+  <p>© 2026 Nina Barshai</p>
+</footer>
+<dialog class="lightbox" aria-label="Photo viewer">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
+  <button type="button" class="lb-btn lb-next" aria-label="Next photo">›</button>
+  <button type="button" class="lb-btn lb-close" aria-label="Close">×</button>
+</dialog>
 </body>
 </html>
