@@ -145,25 +145,21 @@ def page(fname, title, body, hero_tone="plum", eyebrow="", h1="", lead="", hero_
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fname else ""}>{t}</a>' for h, t in NAV)
     hero_cls = "hero has-art" if hero_art else "hero"
     doc = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="Nina Barshai — McGill University student in Montréal and New York. Hospitality, events and business.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={VER}">
-<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <script src="script.js?v={VER}" defer></script>
 </head>
 <body id="top">
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html" aria-label="Nina Barshai, home">Nina Barshai</a>
   <nav class="nav" aria-label="Main">{nav}</nav>
-  <button type="button" class="theme-toggle" aria-label="Switch between light and dark mode" title="Light / dark mode">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
-  </button>
 </div></header>
 <main>
 {PHOTO_HERO if photo_hero else f'''<section class="band plum {hero_cls}"><div class="wrap">
