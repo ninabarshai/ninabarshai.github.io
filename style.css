@@ -276,3 +276,5 @@ main > .band:last-child{padding-bottom:clamp(72px,9vw,110px)}
   .photo-hero .btn.ghost{border-color:var(--ink);color:var(--ink)}
   .photo-credit{right:12px;top:calc(100vw * 9 / 16 - 30px);bottom:auto;font-size:10px}
 }
+.ph.portrait{width:clamp(240px,28vw,360px)}
+.about{gap:clamp(28px,4.5vw,64px)}
